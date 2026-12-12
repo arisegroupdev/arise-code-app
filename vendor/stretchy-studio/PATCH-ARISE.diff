@@ -1,0 +1,25 @@
+﻿diff --git a/index.html b/index.html
+index 091caf3..63cdc52 100644
+--- a/index.html
++++ b/index.html
+@@ -25,6 +25,7 @@
+   </head>
+   <body>
+     <div id="root"></div>
++    <script src="./arise-bridge.js"></script>
+     <script type="module" src="/src/main.jsx"></script>
+   </body>
+ </html>
+diff --git a/src/app/layout/EditorLayout.jsx b/src/app/layout/EditorLayout.jsx
+index 7a4e046..75a5e04 100644
+--- a/src/app/layout/EditorLayout.jsx
++++ b/src/app/layout/EditorLayout.jsx
+@@ -88,6 +88,8 @@ export default function EditorLayout() {
+   const resetRef = useRef(null);
+   const exportCaptureRef = useRef(null);
+   const thumbCaptureRef = useRef(null);
++  // ARISE CODE: ponte para o painel de movimentos e o vídeo (public/arise-bridge.js)
++  if (typeof window !== 'undefined') window.__arise = { capture: exportCaptureRef, P: useProjectStore, A: useAnimationStore, E: useEditorStore, saveProject };
+   const [exportModalOpen, setExportModalOpen] = React.useState(false);
+   const [preferencesOpen, setPreferencesOpen] = React.useState(false);
+   

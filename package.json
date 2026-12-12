@@ -1,0 +1,78 @@
+{
+  "name": "arise-code",
+  "version": "0.9.55",
+  "private": true,
+  "description": "ARISE CODE - AI Video Development Environment",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "tsc -b && vite build",
+    "start": "electron .",
+    "preview": "vite preview --host 127.0.0.1",
+    "dist:win": "npm run installer:preflight -- --windows-build && npm run build && electron-builder --win nsis",
+    "test": "node scripts/validate.cjs && node scripts/workflow-engine-test.cjs && node scripts/workspace-access-ui-test.cjs && node scripts/audiovisual-engines-test.cjs && node scripts/video-production-test.cjs && node scripts/scene-engine-test.cjs && node scripts/series-test.cjs && node scripts/project-skill-selection-test.cjs && node scripts/skill-engine-diagnostics-test.cjs && node scripts/skill-contract-test.cjs && node scripts/skill-delete-test.cjs && node scripts/agent-intelligence-test.cjs && node scripts/autonomous-repair-test.cjs && node scripts/agent-learning-test.cjs && node scripts/media-attachments-test.cjs && node scripts/media-preview-test.cjs && node scripts/media-editor-test.cjs && node scripts/media-editor-frame-test.cjs && node scripts/remotion-windows-test.cjs && node scripts/chat-multimodal-lot1-test.cjs && node scripts/sidebar-navigation-test.cjs && node scripts/session-menu-test.cjs && node scripts/project-session-navigation-test.cjs && node scripts/sidebar-infinite-history-test.cjs && node scripts/chat-code-new-session-test.cjs && node scripts/project-recovery-tools-test.cjs && node scripts/chat-mode-library-test.cjs && node scripts/workspace-registry-test.cjs && node scripts/skill-management-test.cjs && node scripts/skill-management-integration-test.cjs && node scripts/process-manager-test.cjs && node scripts/workflow-process-bridge-test.cjs && node scripts/self-development-test.cjs && node scripts/installer-preflight-test.cjs && node scripts/installer-preflight.cjs && node scripts/givemotion-tool-test.cjs && node scripts/givemotion-tool-unit-test.cjs",
+    "installer:preflight": "node scripts/installer-preflight.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.arise.code",
+    "productName": "ARISE CODE",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "build/**/*",
+      "skills/**/*",
+      "vendor/**/*",
+      "!skills/animated-shorts/kit/out/**",
+      "!**/__pycache__/**",
+      "!dist/mika-canonical.png"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "ARISE-CODE-Instalador-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "perMachine": false,
+      "language": "1046",
+      "installerLanguages": [
+        "pt_BR"
+      ],
+      "shortcutName": "ARISE CODE"
+    },
+    "asar": false,
+    "extraResources": [
+      {
+        "from": "runtime",
+        "to": "runtime"
+      }
+    ]
+  }
+}

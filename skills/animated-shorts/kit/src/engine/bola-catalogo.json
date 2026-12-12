@@ -1,0 +1,580 @@
+{
+  "versao": 1,
+  "sobre": "Catálogo de personagens 2D (estilo cabeça de bola). A Miku escolhe o que combina com a história e pode trocar roupa, cabelo e chapéu com 'troca' (campos do spec). Personagens NOSSOS.",
+  "pecas": {
+    "hat": [
+      "none",
+      "beanie",
+      "tricorne",
+      "bandana",
+      "cap",
+      "chef",
+      "straw",
+      "top",
+      "cowboy",
+      "crown",
+      "helmet",
+      "bow"
+    ],
+    "hairStyle": [
+      "none",
+      "tuft",
+      "long",
+      "spiky",
+      "curly",
+      "bun",
+      "ponytail",
+      "fringe"
+    ],
+    "roupa": [
+      "shirt (cor)",
+      "stripes (cor das listras)",
+      "coat (casaco)",
+      "dress (vestido)",
+      "apron (avental)",
+      "buttons (cor)",
+      "collar (cor)",
+      "belt (cor)",
+      "tie (gravata, cor)",
+      "scarf (cachecol, cor)",
+      "pants (cor)"
+    ],
+    "rosto": [
+      "moustache",
+      "beard",
+      "glasses",
+      "lashes (cílios)",
+      "freckles (sardas)",
+      "blush (bochecha rosada)",
+      "tilt (cabeça torta, rad)"
+    ],
+    "outros": [
+      "hatColor",
+      "feather (pena/fita/detalhe)",
+      "hair (cor do cabelo)",
+      "height (1 = normal; criança ~0,75)"
+    ],
+    "bichos": [
+      "gato",
+      "cachorro",
+      "rato",
+      "porco",
+      "vaca",
+      "galinha",
+      "passaro",
+      "peixe"
+    ],
+    "naoGente": "v73a: personagem que não é gente (crie com character_2d_create): bicho = { \"tipo\": \"bicho\", \"bicho\": \"<um de bichos>\", \"shirt\"?: cor do corpo, \"stripes\"?: cor das manchas/orelhas, hat?, glasses?, blush?, height? }; objeto com rosto = { \"tipo\": \"objeto\", \"objeto\": \"<item de segura (xicara, lampada, celular, livro...) ou adesivo:<id>>\", \"pronto\"?: true (v73c: adesivo que já é o bicho inteiro com cara: sem rosto/bracinhos/perninhas por cima), hat?, glasses?, blush?, height? }. Usam as mesmas expressões e braços (patas/asas) dos bonecos.",
+    "bracos": [
+      "think",
+      "head",
+      "facepalm",
+      "clap",
+      "cheer"
+    ]
+  },
+  "personagens": [
+    {
+      "id": "tito",
+      "nome": "Tito",
+      "papel": "marinheiro trapalhão",
+      "tags": [
+        "mar",
+        "navio",
+        "pirata",
+        "aventura",
+        "comédia"
+      ],
+      "spec": {
+        "shirt": "#f4f4f4",
+        "stripes": "#2b63c9",
+        "hat": "beanie",
+        "hatColor": "#d33b2f",
+        "feather": "#ffffff",
+        "pants": "#2a3550"
+      }
+    },
+    {
+      "id": "leda",
+      "nome": "Leda",
+      "papel": "capitã pirata mandona",
+      "tags": [
+        "mar",
+        "navio",
+        "pirata",
+        "líder"
+      ],
+      "spec": {
+        "shirt": "#2f7d4f",
+        "coat": true,
+        "buttons": "#e0b23a",
+        "hat": "tricorne",
+        "hatColor": "#1c1c22",
+        "feather": "#e8742a",
+        "hair": "#c4472a",
+        "hairStyle": "long",
+        "lashes": true
+      }
+    },
+    {
+      "id": "barba_ruiva",
+      "nome": "Barba Ruiva",
+      "papel": "pirata velho e esperto",
+      "tags": [
+        "mar",
+        "pirata",
+        "vilão",
+        "velho"
+      ],
+      "spec": {
+        "shirt": "#7a2a2a",
+        "coat": true,
+        "buttons": "#e0b23a",
+        "belt": "#3a2418",
+        "hat": "bandana",
+        "hatColor": "#b5292e",
+        "hair": "#b5532a",
+        "beard": true,
+        "moustache": true,
+        "pants": "#3a3020",
+        "tilt": -0.06
+      }
+    },
+    {
+      "id": "chico",
+      "nome": "Chico",
+      "papel": "cozinheiro do navio / restaurante",
+      "tags": [
+        "cozinha",
+        "comida",
+        "restaurante",
+        "navio"
+      ],
+      "spec": {
+        "shirt": "#f4f4f4",
+        "apron": true,
+        "hat": "chef",
+        "moustache": true,
+        "hair": "#2a2a2a",
+        "pants": "#3a3a48",
+        "tilt": 0.07
+      }
+    },
+    {
+      "id": "zeca",
+      "nome": "Zeca",
+      "papel": "minerador corajoso",
+      "tags": [
+        "mina",
+        "ouro",
+        "caverna",
+        "trabalho"
+      ],
+      "spec": {
+        "shirt": "#c96a2b",
+        "belt": "#3a2418",
+        "hat": "helmet",
+        "hatColor": "#f2c232",
+        "beard": true,
+        "hair": "#4a3020",
+        "pants": "#34405a"
+      }
+    },
+    {
+      "id": "dona_rosa",
+      "nome": "Dona Rosa",
+      "papel": "vovó doce (ou nem tanto)",
+      "tags": [
+        "família",
+        "casa",
+        "velha",
+        "avó"
+      ],
+      "spec": {
+        "shirt": "#a8577e",
+        "dress": true,
+        "apron": true,
+        "hair": "#d9d9df",
+        "hairStyle": "bun",
+        "glasses": true,
+        "blush": true,
+        "tilt": -0.05
+      }
+    },
+    {
+      "id": "seu_jorge",
+      "nome": "Seu Jorge",
+      "papel": "vovô ranzinza",
+      "tags": [
+        "família",
+        "casa",
+        "velho",
+        "avô"
+      ],
+      "spec": {
+        "shirt": "#8a7a5a",
+        "coat": true,
+        "buttons": "#5a4a30",
+        "moustache": true,
+        "hair": "#e4e4ea",
+        "hairStyle": "tuft",
+        "glasses": true,
+        "pants": "#4a4a52",
+        "tilt": 0.06
+      }
+    },
+    {
+      "id": "tonho",
+      "nome": "Tonho",
+      "papel": "fazendeiro",
+      "tags": [
+        "fazenda",
+        "campo",
+        "animais",
+        "roça"
+      ],
+      "spec": {
+        "shirt": "#c43b34",
+        "stripes": "#8e1f22",
+        "belt": "#4a3020",
+        "hat": "straw",
+        "feather": "#b5292e",
+        "pants": "#3b5a8a",
+        "freckles": true
+      }
+    },
+    {
+      "id": "xerife_duda",
+      "nome": "Duda",
+      "papel": "xerife do velho oeste",
+      "tags": [
+        "oeste",
+        "deserto",
+        "cowboy",
+        "lei"
+      ],
+      "spec": {
+        "shirt": "#b98a4a",
+        "coat": true,
+        "buttons": "#e0b23a",
+        "scarf": "#b5292e",
+        "hat": "cowboy",
+        "hatColor": "#7a4e2a",
+        "moustache": true,
+        "hair": "#3a2418",
+        "pants": "#3a3a48"
+      }
+    },
+    {
+      "id": "bandido",
+      "nome": "Bandido",
+      "papel": "ladrão (vilão)",
+      "tags": [
+        "crime",
+        "vilão",
+        "roubo",
+        "cidade"
+      ],
+      "spec": {
+        "shirt": "#2a2a30",
+        "stripes": "#e8e8e8",
+        "hat": "beanie",
+        "hatColor": "#1c1c22",
+        "feather": "#1c1c22",
+        "pants": "#1c1c22",
+        "tilt": -0.08
+      }
+    },
+    {
+      "id": "policial_beto",
+      "nome": "Beto",
+      "papel": "policial",
+      "tags": [
+        "polícia",
+        "cidade",
+        "lei",
+        "crime"
+      ],
+      "spec": {
+        "shirt": "#2b4a8a",
+        "buttons": "#e0b23a",
+        "belt": "#1c1c22",
+        "tie": "#1c1c22",
+        "hat": "cap",
+        "hatColor": "#1f3466",
+        "moustache": true,
+        "hair": "#2a2a2a",
+        "pants": "#1f3466"
+      }
+    },
+    {
+      "id": "rei_otavio",
+      "nome": "Rei Otávio",
+      "papel": "rei vaidoso",
+      "tags": [
+        "reino",
+        "castelo",
+        "realeza",
+        "conto"
+      ],
+      "spec": {
+        "shirt": "#7a2a8a",
+        "coat": true,
+        "buttons": "#e0b23a",
+        "belt": "#e0b23a",
+        "hat": "crown",
+        "beard": true,
+        "moustache": true,
+        "hair": "#e4e4ea",
+        "pants": "#4a2060",
+        "tilt": 0.04
+      }
+    },
+    {
+      "id": "rainha_iza",
+      "nome": "Rainha Iza",
+      "papel": "rainha esperta",
+      "tags": [
+        "reino",
+        "castelo",
+        "realeza",
+        "conto"
+      ],
+      "spec": {
+        "shirt": "#2b63c9",
+        "dress": true,
+        "buttons": "#e0b23a",
+        "hat": "crown",
+        "feather": "#d8262e",
+        "hair": "#2a1a14",
+        "hairStyle": "long",
+        "lashes": true,
+        "blush": true
+      }
+    },
+    {
+      "id": "doutor_lima",
+      "nome": "Doutor Lima",
+      "papel": "médico",
+      "tags": [
+        "hospital",
+        "saúde",
+        "médico"
+      ],
+      "spec": {
+        "shirt": "#f4f4f4",
+        "coat": true,
+        "tie": "#2b63c9",
+        "buttons": "#c7cbd1",
+        "glasses": true,
+        "hair": "#4a3020",
+        "hairStyle": "fringe",
+        "pants": "#3a3a48"
+      }
+    },
+    {
+      "id": "prof_nina",
+      "nome": "Professora Nina",
+      "papel": "professora",
+      "tags": [
+        "escola",
+        "aula",
+        "crianças"
+      ],
+      "spec": {
+        "shirt": "#d98a3a",
+        "dress": true,
+        "collar": "#f4f4f4",
+        "glasses": true,
+        "hair": "#6a3a20",
+        "hairStyle": "bun",
+        "lashes": true
+      }
+    },
+    {
+      "id": "cientista_rui",
+      "nome": "Rui",
+      "papel": "cientista maluco",
+      "tags": [
+        "laboratório",
+        "invenção",
+        "ciência"
+      ],
+      "spec": {
+        "shirt": "#f4f4f4",
+        "coat": true,
+        "buttons": "#c7cbd1",
+        "tie": "#d8262e",
+        "glasses": true,
+        "hair": "#e4e4ea",
+        "hairStyle": "spiky",
+        "pants": "#3a3a48",
+        "tilt": -0.07
+      }
+    },
+    {
+      "id": "empresario_max",
+      "nome": "Max",
+      "papel": "ricaço / chefe",
+      "tags": [
+        "dinheiro",
+        "escritório",
+        "cidade",
+        "rico"
+      ],
+      "spec": {
+        "shirt": "#2a2a30",
+        "coat": true,
+        "tie": "#b5292e",
+        "buttons": "#c7cbd1",
+        "hat": "top",
+        "hatColor": "#1c1c22",
+        "moustache": true,
+        "hair": "#2a2a2a",
+        "pants": "#2a2a30"
+      }
+    },
+    {
+      "id": "lia",
+      "nome": "Lia",
+      "papel": "garota curiosa (criança)",
+      "tags": [
+        "criança",
+        "escola",
+        "família",
+        "aventura"
+      ],
+      "spec": {
+        "shirt": "#e0457b",
+        "dress": true,
+        "hat": "bow",
+        "hatColor": "#ffd23f",
+        "hair": "#6a3a20",
+        "hairStyle": "ponytail",
+        "freckles": true,
+        "lashes": true,
+        "height": 0.75
+      }
+    },
+    {
+      "id": "davi",
+      "nome": "Davi",
+      "papel": "garoto levado (criança)",
+      "tags": [
+        "criança",
+        "escola",
+        "família",
+        "travessura"
+      ],
+      "spec": {
+        "shirt": "#3a9e5a",
+        "stripes": "#f2c232",
+        "hat": "cap",
+        "hatColor": "#2b63c9",
+        "pants": "#3b5a8a",
+        "freckles": true,
+        "height": 0.75,
+        "tilt": 0.08
+      }
+    },
+    {
+      "id": "mae_carla",
+      "nome": "Carla",
+      "papel": "mãe",
+      "tags": [
+        "família",
+        "casa",
+        "mãe"
+      ],
+      "spec": {
+        "shirt": "#3aa0a8",
+        "dress": true,
+        "hair": "#2a1a14",
+        "hairStyle": "curly",
+        "lashes": true,
+        "blush": true
+      }
+    },
+    {
+      "id": "pai_paulo",
+      "nome": "Paulo",
+      "papel": "pai",
+      "tags": [
+        "família",
+        "casa",
+        "pai"
+      ],
+      "spec": {
+        "shirt": "#5a7ab0",
+        "collar": "#f4f4f4",
+        "belt": "#4a3020",
+        "hair": "#2a1a14",
+        "hairStyle": "fringe",
+        "beard": true,
+        "pants": "#3a3a48"
+      }
+    },
+    {
+      "id": "pescador_ze",
+      "nome": "Zé",
+      "papel": "pescador",
+      "tags": [
+        "mar",
+        "rio",
+        "pesca",
+        "praia"
+      ],
+      "spec": {
+        "shirt": "#e8c34a",
+        "stripes": "#c96a2b",
+        "hat": "straw",
+        "feather": "#2b63c9",
+        "beard": true,
+        "hair": "#8a8a90",
+        "pants": "#2a3550"
+      }
+    },
+    {
+      "id": "estudante_bia",
+      "nome": "Bia",
+      "papel": "estudante / adolescente",
+      "tags": [
+        "escola",
+        "jovem",
+        "cidade",
+        "celular"
+      ],
+      "spec": {
+        "shirt": "#7a5ac9",
+        "scarf": "#ffd23f",
+        "hair": "#c4472a",
+        "hairStyle": "curly",
+        "lashes": true,
+        "freckles": true,
+        "pants": "#2a3550"
+      }
+    },
+    {
+      "id": "guarda_noturno",
+      "nome": "Otto",
+      "papel": "vigia noturno medroso",
+      "tags": [
+        "noite",
+        "terror",
+        "museu",
+        "comédia"
+      ],
+      "spec": {
+        "shirt": "#4a5a3a",
+        "buttons": "#e0b23a",
+        "belt": "#1c1c22",
+        "hat": "cap",
+        "hatColor": "#2a3020",
+        "moustache": true,
+        "hair": "#4a3020",
+        "pants": "#2a3020",
+        "tilt": -0.05
+      }
+    }
+  ]
+}

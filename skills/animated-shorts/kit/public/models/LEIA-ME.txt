@@ -1,0 +1,5 @@
+BIBLIOTECA DE MODELOS 3D DO ARISE CODE
+Coloque aqui arquivos .glb (um arquivo só, com texturas embutidas) de modelos liberados para uso comercial.
+Fonte recomendada: polyhaven.com/models (CC0) — baixe no formato glTF/GLB. Outras: Quaternius, Kenney (CC0).
+Use nomes simples, sem espaços nem acentos (ex.: barril_madeira.glb, lampiao.glb, bau.glb).
+A Miku usa com a peça "model" nos lugares: { "type": "model", "file": "barril_madeira.glb", "at": [1, -2], "scale": 1 }.

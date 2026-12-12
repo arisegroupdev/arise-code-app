@@ -1,0 +1,323 @@
+{
+ "schemaVersion": 1,
+ "title": "The day railroads fixed time",
+ "cast": {
+  "stationmaster": {
+   "hat": "cabbie",
+   "hatColor": "#1e2a44",
+   "band": "#c9a227",
+   "coat": "#2f3b5c",
+   "collar": "bowtie",
+   "pattern": "pinstripe",
+   "hair": "#8a8a8a",
+   "hairStyle": "side",
+   "moustache": true
+  },
+  "conductor": {
+   "hat": "flatcap",
+   "hatColor": "#7a4a2a",
+   "coat": "#c2562e",
+   "vest": "#efe2c0",
+   "scarf": "#2d4fb0",
+   "pattern": "dots",
+   "hair": "#2a1a12",
+   "hairStyle": "fringe"
+  },
+  "boss": {
+   "hat": "top",
+   "hatColor": "#1c1c22",
+   "band": "#7a2a3a",
+   "coat": "#4a2f5a",
+   "vest": "#d9d2c0",
+   "collar": "vest",
+   "chain": true,
+   "whiskers": true,
+   "glasses": true,
+   "hair": "#d9d4c8",
+   "hairStyle": "side"
+  },
+  "rival": {
+   "hat": "bowler",
+   "hatColor": "#3a3a42",
+   "band": "#8a2a2a",
+   "coat": "#4f6b3a",
+   "collar": "tie",
+   "chain": true,
+   "beard": true,
+   "hair": "#5a3a26",
+   "hairStyle": "curly"
+  }
+ },
+ "scenes": [
+  {
+   "shot": 1,
+   "set": "railroad_desert",
+   "time": "golden",
+   "camera": {
+    "shot": "establishing",
+    "move": "fly_along"
+   },
+   "props": [
+    {
+     "type": "locomotive",
+     "place": "track",
+     "moving": true
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "set": "station",
+   "time": "day",
+   "camera": {
+    "shot": "wide",
+    "move": "crane_up",
+    "angle": "left"
+   },
+   "actors": [
+    {
+     "who": "stationmaster",
+     "action": "stand",
+     "eyes": "smug",
+     "mouth": "smile",
+     "armR": "point",
+     "then": [
+      {
+       "at": 1.6,
+       "eyes": "wide",
+       "mouth": "o"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "set": "station",
+   "at": "platform",
+   "time": "day",
+   "camera": {
+    "shot": "full",
+    "move": "swoop"
+   },
+   "actors": [
+    {
+     "who": "conductor",
+     "action": "talk",
+     "eyes": "dot",
+     "mouth": "open",
+     "armR": "wave"
+    }
+   ],
+   "props": [
+    {
+     "type": "locomotive",
+     "place": "track"
+    }
+   ],
+   "continue": true
+  },
+  {
+   "shot": 4,
+   "set": "railroad_canyon",
+   "time": "day",
+   "camera": {
+    "shot": "medium",
+    "move": "orbit_right"
+   },
+   "actors": [
+    {
+     "who": "conductor",
+     "eyes": "wide",
+     "mouth": "o",
+     "armL": "shrug",
+     "armR": "shrug",
+     "emotion": "sweat"
+    },
+    {
+     "who": "rival",
+     "eyes": "angry",
+     "mouth": "teeth",
+     "armR": "point",
+     "emotion": "fume",
+     "lean": -0.35
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "set": "station",
+   "time": "day",
+   "camera": {
+    "shot": "close",
+    "move": "whip_in"
+   },
+   "actors": [
+    {
+     "who": "stationmaster",
+     "eyes": "sad",
+     "mouth": "wavy",
+     "armL": "hold",
+     "prop": "coin",
+     "look": -1,
+     "emotion": "sweat"
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "set": "bridge",
+   "time": "day",
+   "camera": {
+    "shot": "full",
+    "move": "truck_right",
+    "angle": "dutch_right"
+   },
+   "actors": [
+    {
+     "who": "conductor",
+     "eyes": "angry",
+     "mouth": "open",
+     "armR": "point",
+     "action": "talk",
+     "lean": 0.4,
+     "then": [
+      {
+       "at": 1.2,
+       "eyes": "wide",
+       "mouth": "teeth"
+      }
+     ]
+    },
+    {
+     "who": "rival",
+     "eyes": "angry",
+     "mouth": "open",
+     "armL": "point",
+     "action": "talk",
+     "lean": -0.4
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "set": "railroad_canyon",
+   "time": "day",
+   "camera": {
+    "shot": "wide",
+    "move": "rail_run",
+    "angle": "ground"
+   },
+   "actors": [
+    {
+     "who": "conductor",
+     "eyes": "wide",
+     "mouth": "o",
+     "armL": "up",
+     "armR": "up"
+    }
+   ],
+   "props": [
+    {
+     "type": "locomotive",
+     "place": "track",
+     "moving": true
+    }
+   ],
+   "fx": [
+    {
+     "type": "explosion",
+     "at": 1.3,
+     "place": "behind",
+     "strength": 1.4
+    },
+    {
+     "type": "dust"
+    }
+   ],
+   "focus": "props"
+  },
+  {
+   "shot": 8,
+   "set": "office",
+   "time": "interior",
+   "camera": {
+    "shot": "medium",
+    "move": "push_in",
+    "angle": "right"
+   },
+   "actors": [
+    {
+     "who": "boss",
+     "action": "talk",
+     "eyes": "smug",
+     "mouth": "smile",
+     "armR": "point",
+     "then": [
+      {
+       "at": 1.4,
+       "eyes": "happy",
+       "mouth": "grin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shot": 9,
+   "set": "station",
+   "at": "platform",
+   "time": "day",
+   "camera": {
+    "shot": "full",
+    "move": "pull_out"
+   },
+   "actors": [
+    {
+     "who": "stationmaster",
+     "eyes": "happy",
+     "mouth": "grin",
+     "armL": "up",
+     "armR": "up",
+     "emotion": "sparkle"
+    },
+    {
+     "who": "conductor",
+     "eyes": "happy",
+     "mouth": "grin",
+     "armR": "wave"
+    },
+    {
+     "who": "boss",
+     "depth": "back",
+     "eyes": "half",
+     "mouth": "smile"
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti"
+    }
+   ]
+  },
+  {
+   "shot": 10,
+   "set": "railroad_desert",
+   "time": "sunset",
+   "camera": {
+    "shot": "close",
+    "move": "push_in"
+   },
+   "actors": [
+    {
+     "who": "conductor",
+     "eyes": "happy",
+     "mouth": "grin",
+     "armR": "wave",
+     "emotion": "sparkle"
+    }
+   ],
+   "reveal": true
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+const fs = require('fs'); const assert = require('assert');
+const app = fs.readFileSync('src/App.tsx','utf8');
+const preload = fs.readFileSync('electron/preload.cjs','utf8');
+const main = fs.readFileSync('electron/main.cjs','utf8');
+const types = fs.readFileSync('src/vite-env.d.ts','utf8');
+assert(app.includes('renameProjectSession') && app.includes('deleteProjectSession'), 'session actions missing');
+assert(app.includes('session-sidebar-menu') && app.includes('Renomear') && app.includes('Excluir conversa'), 'three-dot menu missing');
+assert(preload.includes("ipcRenderer.invoke('sessions:delete'"), 'preload delete bridge missing');
+assert(main.includes("ipcMain.handle('sessions:delete'"), 'main delete handler missing');
+assert(types.includes('delete: (projectId: string, sessionId: string)'), 'IPC typing missing');
+console.log('Session menu and safe delete/rename contract: PASS');

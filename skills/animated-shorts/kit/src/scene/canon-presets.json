@@ -1,0 +1,443 @@
+[
+  {
+    "id": "lia",
+    "displayName": "Lia",
+    "role": "Jovem curiosa e um pouco medrosa",
+    "group": "protagonistas",
+    "voice": "af_bella",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#2f8f7a",
+      "collar": "shirt",
+      "hair": "#3a2414",
+      "hairStyle": "long",
+      "height": 0.94
+    }
+  },
+  {
+    "id": "bob",
+    "displayName": "Bob",
+    "role": "Executivo sério de terno",
+    "group": "coadjuvantes",
+    "voice": "am_michael",
+    "canon": {
+      "kind": "toon",
+      "hat": "bowler",
+      "hatColor": "#2a2a30",
+      "band": "#5a2a2a",
+      "coat": "#2f3442",
+      "collar": "tie",
+      "pattern": "pinstripe",
+      "moustache": false,
+      "glasses": true,
+      "hair": "#2a2a2a",
+      "hairStyle": "side"
+    }
+  },
+  {
+    "id": "maya",
+    "displayName": "Maya",
+    "role": "Estudante esperta e animada",
+    "group": "protagonistas",
+    "voice": "af_nova",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#3a5ab0",
+      "collar": "shirt",
+      "pattern": "stripes",
+      "hair": "#1a1210",
+      "hairStyle": "bun",
+      "height": 0.92
+    }
+  },
+  {
+    "id": "leo",
+    "displayName": "Léo",
+    "role": "Garoto travesso de 8 anos",
+    "group": "protagonistas",
+    "voice": "am_puck",
+    "canon": {
+      "kind": "toon",
+      "hat": "flatcap",
+      "hatColor": "#c0702a",
+      "coat": "#e8c23a",
+      "collar": "plain",
+      "hair": "#8a4a1a",
+      "hairStyle": "fringe",
+      "height": 0.7
+    }
+  },
+  {
+    "id": "nina",
+    "displayName": "Nina",
+    "role": "Menina sonhadora de 7 anos",
+    "group": "protagonistas",
+    "voice": "af_sky",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#e07aa8",
+      "collar": "plain",
+      "pattern": "dots",
+      "hair": "#1a1210",
+      "hairStyle": "bun",
+      "height": 0.68
+    }
+  },
+  {
+    "id": "zoe",
+    "displayName": "Zoe",
+    "role": "Adolescente irônica e criativa",
+    "group": "coadjuvantes",
+    "voice": "af_jessica",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#7a3a8a",
+      "collar": "shirt",
+      "hair": "#d8b050",
+      "hairStyle": "long",
+      "height": 0.86
+    }
+  },
+  {
+    "id": "kai",
+    "displayName": "Kai",
+    "role": "Adolescente skatista",
+    "group": "coadjuvantes",
+    "voice": "am_liam",
+    "canon": {
+      "kind": "toon",
+      "hat": "stripecap",
+      "hatColor": "#2a5a9a",
+      "band": "#e8e4dc",
+      "coat": "#3aa070",
+      "collar": "plain",
+      "hair": "#1a1410",
+      "hairStyle": "fringe",
+      "height": 0.86
+    }
+  },
+  {
+    "id": "sofia",
+    "displayName": "Sofia",
+    "role": "Elegante e confiante",
+    "group": "coadjuvantes",
+    "voice": "af_sarah",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#b8242c",
+      "collar": "vest",
+      "vest": "#f2e6d0",
+      "hair": "#d8b050",
+      "hairStyle": "long"
+    }
+  },
+  {
+    "id": "ana",
+    "displayName": "Dra. Ana",
+    "role": "Médica calma e precisa",
+    "group": "coadjuvantes",
+    "voice": "af_kore",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#f2f2ee",
+      "collar": "tie",
+      "band": "#2a6aa0",
+      "buttons": "#c0c4cc",
+      "glasses": true,
+      "hair": "#5a3420",
+      "hairStyle": "bun"
+    }
+  },
+  {
+    "id": "diego",
+    "displayName": "Diego",
+    "role": "Atleta forte e otimista",
+    "group": "coadjuvantes",
+    "voice": "am_adam",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#d8542a",
+      "collar": "plain",
+      "pattern": "stripes",
+      "hair": "#1a1410",
+      "hairStyle": "side",
+      "wide": 1.15
+    }
+  },
+  {
+    "id": "rafa",
+    "displayName": "Rafa",
+    "role": "Músico sonhador",
+    "group": "coadjuvantes",
+    "voice": "am_eric",
+    "canon": {
+      "kind": "toon",
+      "hat": "boater",
+      "hatColor": "#e8d49a",
+      "band": "#2a2a4a",
+      "coat": "#4a6a9a",
+      "collar": "bowtie",
+      "hair": "#3a2414",
+      "hairStyle": "curly"
+    }
+  },
+  {
+    "id": "carla",
+    "displayName": "Carla",
+    "role": "Vilã elegante e calculista",
+    "group": "antagonistas",
+    "voice": "af_nicole",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#1c1a22",
+      "collar": "vest",
+      "vest": "#7a1a2a",
+      "buttons": "#c9a227",
+      "hair": "#b81e2a",
+      "hairStyle": "long"
+    }
+  },
+  {
+    "id": "victor",
+    "displayName": "Victor",
+    "role": "Chefe ganancioso",
+    "group": "antagonistas",
+    "voice": "am_onyx",
+    "canon": {
+      "kind": "toon",
+      "hat": "top",
+      "hatColor": "#1c1c22",
+      "band": "#7a2a3a",
+      "coat": "#4a2f5a",
+      "collar": "vest",
+      "vest": "#d9d2c0",
+      "chain": true,
+      "moustache": true,
+      "hair": "#2a2a2a",
+      "hairStyle": "side",
+      "wide": 1.25
+    }
+  },
+  {
+    "id": "beto",
+    "displayName": "Tio Beto",
+    "role": "Tio brincalhão do churrasco",
+    "group": "figurantes",
+    "voice": "am_santa",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#c94a3a",
+      "collar": "plain",
+      "pattern": "plaid",
+      "moustache": true,
+      "hair": "#4a2a1a",
+      "hairStyle": "bald",
+      "wide": 1.2
+    }
+  },
+  {
+    "id": "vo_rosa",
+    "displayName": "Vó Rosa",
+    "role": "Avó carinhosa e sábia",
+    "group": "figurantes",
+    "voice": "bf_alice",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#8a2a3a",
+      "collar": "shirt",
+      "glasses": true,
+      "hair": "#d8d4cc",
+      "hairStyle": "bun",
+      "height": 0.92
+    }
+  },
+  {
+    "id": "vo_ze",
+    "displayName": "Vô Zé",
+    "role": "Avô contador de histórias",
+    "group": "figurantes",
+    "voice": "bm_george",
+    "canon": {
+      "kind": "toon",
+      "hat": "flatcap",
+      "hatColor": "#6a5a3a",
+      "coat": "#4a6a3a",
+      "collar": "shirt",
+      "pattern": "plaid",
+      "moustache": true,
+      "hair": "#d8d4cc",
+      "hairStyle": "side",
+      "height": 0.95
+    }
+  },
+  {
+    "id": "ilda",
+    "displayName": "Dona Ilda",
+    "role": "Vizinha fofoqueira",
+    "group": "figurantes",
+    "voice": "bf_emma",
+    "canon": {
+      "kind": "toon",
+      "hat": "none",
+      "coat": "#6a4a8a",
+      "collar": "shirt",
+      "pattern": "dots",
+      "glasses": true,
+      "hair": "#8a8a8a",
+      "hairStyle": "bun",
+      "height": 0.9
+    }
+  },
+  {
+    "id": "caramelo",
+    "displayName": "Caramelo",
+    "role": "Cachorro leal e agitado",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "dog",
+      "color": "#c98a4a"
+    }
+  },
+  {
+    "id": "mingau",
+    "displayName": "Mingau",
+    "role": "Gato cinza preguiçoso",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "cat",
+      "color": "#8a8f98"
+    }
+  },
+  {
+    "id": "sorriso",
+    "displayName": "Gato do Sorriso",
+    "role": "Gato listrado misterioso que sorri no escuro",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "grincat"
+    }
+  },
+  {
+    "id": "trovao",
+    "displayName": "Trovão",
+    "role": "Cavalo veloz",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "horse"
+    }
+  },
+  {
+    "id": "mimosa",
+    "displayName": "Mimosa",
+    "role": "Vaca tranquila",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "cow"
+    }
+  },
+  {
+    "id": "toicinho",
+    "displayName": "Toicinho",
+    "role": "Porco comilão",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "pig"
+    }
+  },
+  {
+    "id": "nuvem",
+    "displayName": "Nuvem",
+    "role": "Ovelha medrosa",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "sheep"
+    }
+  },
+  {
+    "id": "cocorica",
+    "displayName": "Cocoricó",
+    "role": "Galinha mandona",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "chicken"
+    }
+  },
+  {
+    "id": "pombo",
+    "displayName": "Seu Pombo",
+    "role": "Pombo da praça",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "pigeon"
+    }
+  },
+  {
+    "id": "rato",
+    "displayName": "Ratinho",
+    "role": "Rato esperto",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "rat"
+    }
+  },
+  {
+    "id": "sapo",
+    "displayName": "Sapo Juca",
+    "role": "Sapo resmungão",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "frog"
+    }
+  },
+  {
+    "id": "lobo",
+    "displayName": "Lobo",
+    "role": "Lobo solitário",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "wolf"
+    }
+  },
+  {
+    "id": "raposa",
+    "displayName": "Raposa",
+    "role": "Raposa astuta",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "fox"
+    }
+  },
+  {
+    "id": "piu",
+    "displayName": "Piu",
+    "role": "Passarinho",
+    "group": "animais",
+    "canon": {
+      "kind": "animal",
+      "type": "bird"
+    }
+  }
+]

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+runtime/
+.env
+.env.*
+*key*.bin
+*token*.bin
+*webhook*.bin
+public/mika-canonical.png

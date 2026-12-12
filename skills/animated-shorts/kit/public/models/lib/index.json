@@ -1,0 +1,67 @@
+{
+  "about": "Acervo fixo de objetos 3D do kit (todos grátis). A Miku acha estes objetos com search_3d_models e usa direto: { \"type\": \"model\", \"model\": \"<id>\" }.",
+  "items": [
+    {
+      "id": "lib_tank_1",
+      "name": "Tanque de guerra 1 (tank)",
+      "tags": [
+        "tank",
+        "tanque",
+        "war",
+        "guerra",
+        "military",
+        "militar",
+        "army",
+        "exercito",
+        "vehicle",
+        "veiculo"
+      ],
+      "license": "CC0",
+      "source": "https://poly.pizza/m/Dc4k4CooN3",
+      "author": "Quaternius",
+      "size": 7
+    },
+    {
+      "id": "lib_tank_2",
+      "name": "Tanque de guerra 2 (tank)",
+      "tags": [
+        "tank",
+        "tanque",
+        "war",
+        "guerra",
+        "military",
+        "militar",
+        "army",
+        "exercito",
+        "vehicle",
+        "veiculo"
+      ],
+      "license": "CC-BY 3.0",
+      "source": "https://poly.pizza/m/4t0RMXCl_Ud",
+      "author": "Poly by Google",
+      "size": 7,
+      "credit": "Tank by Poly by Google (Poly Pizza), CC-BY 3.0"
+    },
+    {
+      "id": "lib_tank_3",
+      "name": "Tanque de guerra 3 (tank)",
+      "tags": [
+        "tank",
+        "tanque",
+        "war",
+        "guerra",
+        "military",
+        "militar",
+        "army",
+        "exercito",
+        "vehicle",
+        "veiculo"
+      ],
+      "license": "CC-BY 3.0",
+      "source": "https://poly.pizza/m/7GG1xDtc8l",
+      "author": "Zsky",
+      "size": 7,
+      "credit": "Tank by Zsky (Poly Pizza), CC-BY 3.0"
+    }
+  ]
+}

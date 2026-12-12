@@ -1,0 +1,1550 @@
+{
+  "schemaVersion": 1,
+  "about": "Vocabulário fechado do scenes.json. O agente só pode usar os valores listados aqui; o kit transforma cada cena em 3D com enquadramento automático.",
+  "sets": {
+    "railroad_canyon": {
+      "description": "Trilho de trem passando entre paredões de cânion vermelho em camadas, céu azul aberto.",
+      "marks": [
+        "main",
+        "track",
+        "far",
+        "rocks"
+      ],
+      "defaultTime": "day"
+    },
+    "railroad_desert": {
+      "description": "Deserto aberto com mesas ao fundo, trilho reto até o horizonte, postes de telégrafo.",
+      "marks": [
+        "main",
+        "track",
+        "far",
+        "pole"
+      ],
+      "defaultTime": "golden"
+    },
+    "bridge": {
+      "description": "Ponte de treliça sobre um abismo com rio azul lá embaixo.",
+      "marks": [
+        "main",
+        "edge",
+        "far"
+      ],
+      "defaultTime": "day"
+    },
+    "station": {
+      "description": "Plataforma de estação antiga com prédio de tijolos, relógio, bancos e trilho ao lado.",
+      "marks": [
+        "main",
+        "platform",
+        "track",
+        "door"
+      ],
+      "defaultTime": "day"
+    },
+    "street": {
+      "description": "Rua vitoriana de tijolos com casas, postes e carruagens (neve).",
+      "marks": [
+        "main",
+        "corner",
+        "far"
+      ],
+      "defaultTime": "night"
+    },
+    "pub": {
+      "description": "Interior de pub de madeira, balcão e mesas, luz quente.",
+      "marks": [
+        "main",
+        "bar",
+        "table"
+      ],
+      "defaultTime": "interior"
+    },
+    "office": {
+      "description": "Sala/escritório simples: paredes, janela, mesa, estante.",
+      "marks": [
+        "main",
+        "desk",
+        "window"
+      ],
+      "defaultTime": "interior"
+    },
+    "town": {
+      "description": "Praça de cidade ensolarada: calçamento de pedra, sobrados coloridos com venezianas e floreiras, varais com roupas, chafariz, barracas de feira, barris, lampiões e pombos. Ótimo para histórias do dia a dia, comércio, dinheiro, comida.",
+      "marks": [
+        "main",
+        "corner",
+        "fountain",
+        "market",
+        "far"
+      ],
+      "defaultTime": "day"
+    },
+    "plain": {
+      "description": "Chão liso e céu; use para momentos abstratos ou quando nenhum cenário serve.",
+      "marks": [
+        "main"
+      ],
+      "defaultTime": "day"
+    },
+    "mine_tunnel": {
+      "description": "Túnel de mina por dentro: paredes de rocha real, vigas de madeira, trilho estreito, lampiões acesos, barris e caixotes. Luz quente.",
+      "marks": [
+        "main",
+        "far",
+        "wall"
+      ],
+      "defaultTime": "interior"
+    },
+    "mine_entrance": {
+      "description": "Entrada de mina de ouro: paredão de rocha, boca escura com moldura de madeira e placa, trilho entrando, barris, caixotes, pedras.",
+      "marks": [
+        "main",
+        "door",
+        "side"
+      ],
+      "defaultTime": "day"
+    },
+    "cabin": {
+      "description": "Cabana rústica por dentro: paredes e piso de tábuas, mesa com lampião, banquinho, barril, relógio de pêndulo, estante. Luz quente.",
+      "marks": [
+        "main",
+        "table",
+        "door"
+      ],
+      "defaultTime": "interior"
+    }
+  },
+  "times": {
+    "day": "Sol forte, céu azul.",
+    "golden": "Fim de tarde dourado.",
+    "sunset": "Pôr do sol laranja/rosa.",
+    "night": "Noite azulada com luzes quentes.",
+    "interior": "Interior com luz quente."
+  },
+  "shots": {
+    "close": "Rosto e tronco de um personagem.",
+    "medium": "Personagens da cintura/joelho para cima.",
+    "full": "Corpo inteiro dos personagens.",
+    "wide": "Personagens pequenos no cenário.",
+    "establishing": "Vista grande do cenário; personagens opcionais."
+  },
+  "moves": {
+    "static": "Câmera quase parada (leve respiração).",
+    "push_in": "Aproxima devagar do assunto.",
+    "pull_out": "Afasta revelando o cenário.",
+    "orbit_left": "Gira em volta do assunto para a esquerda.",
+    "orbit_right": "Gira em volta do assunto para a direita.",
+    "truck_left": "Desliza lateralmente para a esquerda.",
+    "truck_right": "Desliza lateralmente para a direita.",
+    "crane_up": "Sobe revelando de cima.",
+    "crane_down": "Desce do alto até o assunto.",
+    "flyover": "Voo alto e rápido sobre o cenário (bom para abertura).",
+    "rail_run": "Câmera baixa correndo em direção ao assunto (estilo trilho).",
+    "whip_in": "Entrada rápida e forte até o assunto (impacto).",
+    "swoop": "Desce do alto, por cima do ombro, até rente ao chão (abertura ou virada).",
+    "fly_along": "Voo rápido passando ao lado do assunto, rente ao trilho/chão."
+  },
+  "angles": {
+    "front": "De frente.",
+    "left": "Três quartos pela esquerda.",
+    "right": "Três quartos pela direita.",
+    "low": "De baixo para cima (personagem imponente).",
+    "high": "De cima para baixo.",
+    "ground": "Câmera rente ao chão, olhando para cima (estilo trilho/brita em primeiro plano).",
+    "dutch_left": "Horizonte inclinado para a esquerda (tensão, humor).",
+    "dutch_right": "Horizonte inclinado para a direita."
+  },
+  "fx": {
+    "explosion": "Explosão com clarão e fumaça no instante 'at' (segundos dentro da tomada).",
+    "smoke": "Coluna de fumaça contínua.",
+    "dust": "Poeira no ar.",
+    "sparks": "Faíscas.",
+    "snow": "Neve caindo.",
+    "confetti": "Confete colorido caindo.",
+    "shake": "Tremor de câmera no instante 'at'.",
+    "flash": "Clarão branco na tela no instante 'at'.",
+    "chuva": "Aba 2D: chuva DESENHADA caindo (strength 0.5-2).",
+    "lama": "Aba 2D: LAMA marrom DESENHADA subindo até os joelhos (strength 1-2 = mais alto); para frases com lama/barro/atolado.",
+    "vento": "Aba 2D: VENTO desenhado (riscos e folhas voando de lado; strength 0.5-2).",
+    "adesivo": "Aba 2D: DESENHO NOVO de um objeto que não existe na lista (crie com item_2d_create). { \"type\": \"adesivo\", \"id\": \"<id>\", \"place\": \"left|center|right\", \"strength\": tamanho 0.5-2 } = objeto no chão da cena; para segurar na mão use \"segura\": \"adesivo:<id>\".",
+    "brotos": "Aba 2D: fileira de BROTOS desenhados nascendo do chão na frente do boneco (plantas que nascem/crescem).",
+    "agua": "Aba 2D: água DESENHADA subindo do chão até alagar (strength 1-2,5 = altura); use em alagamento/piscina/enchente.",
+    "respingo": "Aba 2D: respingo de gotas no instante at.",
+    "brilho": "Aba 2D: estrelinhas brilhando (algo bonito, colheita, ideia)."
+  },
+  "props": {
+    "locomotive": "Locomotiva a vapor com fumaça (pode andar: 'moving': true).",
+    "crate": "Caixote de madeira.",
+    "barrel": "Barril.",
+    "flag": "Bandeira num mastro (campo 'color').",
+    "sign": "Placa com texto (campo 'text', até 3 linhas separadas por |).",
+    "lamp": "Poste de luz.",
+    "bench": "Banco.",
+    "rock": "Pedra grande.",
+    "cactus": "Cacto.",
+    "dynamite": "Caixa de dinamite.",
+    "bomb": "Bomba de ferro redonda com pavio; \"moving\": true = pavio aceso soltando faíscas.",
+    "sword": "Espada (katana) num suporte de madeira.",
+    "spool": "Carretel/tubo de madeira com pavio enrolado; \"moving\": true = pavio queimando devagar (faísca descendo).",
+    "tray": "Bandeja de metal enferrujada no chão (close de objeto). \"moving\": true = dobrada/entortada.",
+    "bell": "Sino de latão (close de objeto); \"moving\": true = balançando.",
+    "chain": "Corrente de ferro esticada (close de objeto); \"moving\": true = elos correndo.",
+    "model": "Objeto 3D REAL baixado da biblioteca grátis (Poly Haven): campo \"model\" com o id (ex.: \"vintage_radio\") e opcional \"turn\" (giro em radianos). Primeiro procure com search_3d_models e baixe com fetch_3d_model; os objetos já inclusos no kit podem ser usados direto: boulder_01, namaqualand_boulder_02, rock_09, wooden_barrels_01, wooden_crate_01, wooden_lantern_01, vintage_oil_lamp, wooden_bucket_01, wooden_ladder, dead_tree_trunk, quiver_tree_01, wooden_stool_01, vintage_grandfather_clock_01, wooden_bookshelf_worn, wooden_axe. Acervo fixo do kit (ids lib_*): lib_tank_1, lib_tank_2, lib_tank_3 (tanques de guerra). Tamanho real em metros (use \"scale\" só para ajustar). v72a: \"pile\": n (2–60) faz um MONTE com n cópias (caixote ou banca CHEIA de frutas: food_apple_01, bananas, lemon...), com \"y\" = altura da boca do caixote."
+  },
+  "actions": {
+    "stand": "Parado (respira e pisca).",
+    "talk": "Falando (boca anima).",
+    "walk_left": "Entra andando da direita para a esquerda.",
+    "walk_right": "Entra andando da esquerda para a direita.",
+    "sit": "Sentado num banquinho (3D).",
+    "crouch": "Agachado / curvado, como quem examina algo no chão (3D)."
+  },
+  "character": {
+    "hat": [
+      "none",
+      "top",
+      "bowler",
+      "flatcap",
+      "stripecap",
+      "cabbie",
+      "boater",
+      "helmet",
+      "kabuto",
+      "jingasa",
+      "headband"
+    ],
+    "eyes": [
+      "dot",
+      "wide",
+      "closed",
+      "half",
+      "angry",
+      "happy",
+      "sad",
+      "smug"
+    ],
+    "mouth": [
+      "smile",
+      "flat",
+      "open",
+      "frown",
+      "o",
+      "grin",
+      "wavy",
+      "teeth"
+    ],
+    "arm": [
+      "down",
+      "hips",
+      "wave",
+      "point",
+      "hold",
+      "up",
+      "cross",
+      "shrug",
+      "drink",
+      "warm"
+    ],
+    "prop": [
+      "none",
+      "newspaper",
+      "mug",
+      "teacup",
+      "sandwich",
+      "coin",
+      "cane",
+      "whip",
+      "plate",
+      "sword",
+      "bomb",
+      "torch",
+      "scroll",
+      "tray"
+    ],
+    "colorFields": [
+      "hatColor",
+      "band",
+      "coat",
+      "vest",
+      "scarf",
+      "buttons",
+      "hair",
+      "belt",
+      "sash"
+    ],
+    "flagFields": [
+      "moustache",
+      "whiskers",
+      "beard",
+      "glasses",
+      "chain",
+      "swords",
+      "stubble"
+    ],
+    "hairStyle": [
+      "side",
+      "fringe",
+      "curly",
+      "bald",
+      "bun",
+      "long",
+      "topknot"
+    ],
+    "collar": [
+      "vest",
+      "shirt",
+      "tie",
+      "bowtie",
+      "plain",
+      "kimono"
+    ],
+    "pattern": [
+      "plain",
+      "dots",
+      "pinstripe",
+      "stripes",
+      "plaid",
+      "armor"
+    ],
+    "about": "Estilo v6 (referência): cabeça branca levemente oval com contorno fino e rosto desenhado, cabelo 3D (franja, risca, cacheado, coque, comprido; some sob o chapéu), corpo cápsula com a roupa de época e estampa, braços e pernas como traço preto fino e longo. Crie visuais próprios; não copie personagens de outros canais. Barba v6.6: beard = barba curta no queixo (não cobre a boca); stubble = barba por fazer (sombra pontilhada).",
+    "costumes": "Roupas de época: samurai = hat \"kabuto\" (band = cor da crista), pattern \"armor\" (band = cor da amarração), hairStyle \"topknot\"; soldado raso/camponês asiático = hat \"jingasa\"; lutador/trabalhador = hat \"headband\"; quimono = collar \"kimono\" (scarf/band = faixa da cintura). Combine com coat (cor base). Para outras épocas use top/bowler/cabbie/helmet etc. Samurai: swords true (duas espadas embainhadas na cintura). Acessórios v6.3: belt (cor do cinto com fivela), sash (faixa transversal colorida), shoulders: armor (ombreiras de placas; padrão quando pattern armor), epaulette (dragonas douradas de oficial), pads; pattern armor também ganha a saia de placas. Monte o figurino pelo papel: oficial = epaulette + belt; guarda = belt + collar tie; nobre = sash; samurai = armor + swords.",
+    "shoulders": [
+      "none",
+      "armor",
+      "epaulette",
+      "pads"
+    ]
+  },
+  "limits": {
+    "actorsPerScene": 5,
+    "propsPerScene": 8,
+    "fxPerScene": 4,
+    "castSize": 12,
+    "animalsPerScene": 3
+  },
+  "frames": {
+    "center": "Assunto no centro.",
+    "left": "Assunto no terço esquerdo.",
+    "right": "Assunto no terço direito."
+  },
+  "emotions": {
+    "none": "Sem efeito.",
+    "fume": "Raiva: rosto roxo e vapor saindo da cabeça.",
+    "sweat": "Nervoso: gota de suor.",
+    "sparkle": "Alegria/ideia: brilhos em volta da cabeça.",
+    "vein": "Raiva contida: veia vermelha pulsando na testa (o 💢).",
+    "tears": "Choro: lágrimas escorrendo."
+  },
+  "defaults": {
+    "angle": "Se omitido, o kit escolhe automaticamente (muito plano baixo, como na referência).",
+    "frame": "Se omitido, 1 personagem em close/medium/full fica nos terços, alternando lado.",
+    "cuts": "Tomadas com 2,6 s ou mais ganham automaticamente um 2º enquadramento com transição em chicote. Use camera.cuts=1 para desligar ou 2-3 para forçar."
+  },
+  "places": {
+    "description": "Lugares montados pelo agente: base + peças. Declare em scenes.json \"places\": { \"<id>\": { base, ground?, walls?, pieces: [...], marks? } } e use \"set\": \"<id>\" nas cenas. Coordenadas em metros: x para a direita, z negativo = fundo; a câmera fica do lado +z olhando para -z; personagens ficam nas marcas (main em [0,0]). rot em graus (0 = de frente para a câmera).",
+    "bases": {
+      "street": "Rua de pedras claras (cidade antiga). Ponha casas/lojas dos lados (x = ±8, rot ±90) e ao fundo (z ≈ -12).",
+      "square": "Praça calçada aberta. Bom com chafariz, barracas, bancos, igreja ao fundo.",
+      "field": "Campo de grama aberto. Árvores, cercas, pedras, flores.",
+      "farm": "Fazenda: grama com terreiro de terra no centro. Celeiro, moinho, feno, cercas, carroça.",
+      "desert": "Areia do deserto. Cactos, pedras, placas.",
+      "beach": "Areia com mar ao fundo (z < -15). Barcos, guarda-sóis, caixotes.",
+      "harbor": "Cais de madeira cercado de água. Barcos, barris, caixotes, sacos.",
+      "forest": "Clareira na floresta (árvores em volta automaticamente).",
+      "room": "Sala interna: piso (ground = cor da madeira ou \"checker\" para xadrez), parede do fundo em z=-5.5 e paredes laterais em x=±7 (walls = cor). Peças de parede (window, door, picture, shelf, bookshelf) vão em z≈-5.3; nas laterais use x≈±6.8 com rot ±90.",
+      "mine": "Túnel de mina: chão de terra, paredes e teto de rocha, vigas de madeira e um lampião. Fundo em z=-6, paredes em x=±3,6 (estreito: no máximo 2-3 personagens). walls = cor da rocha.",
+      "cell": "Cela/bloco de prisão: paredes de bloco de concreto (walls), faixa azul embaixo, janela estreita iluminada, piso (ground) vermelho-escuro. Mesma medida da sala (fundo z=-5,5, laterais x=±7).",
+      "camp": "Acampamento ao ar livre (ótimo à noite): terra seca com capim e barracas ao redor. Junte campfire, torch, tent.",
+      "tent_in": "Interior de barraca militar de lona: paredes inclinadas (walls = cor da lona), mastros, janela, tapete persa vermelho, 2 lampiões e baú. Mesma medida da sala (fundo z=-5,5).",
+      "elevator_cell": "Cabine-elevador de prisão industrial (v6.6): caixa de aço rebitada FECHADA, sem porta nem janela, piso de chapa, teto com vão por onde descem as correntes, lâmpada pendurada; trilhos-guia do poço nas quinas. Estreita (paredes x=±3,4; fundo z=-3,6): 1–2 personagens. Use para cela que é elevador, cabine, gaiola de mina, porão de máquina. Combine com chains, bell, grate, counterweight."
+    },
+    "marks": {
+      "default": {
+        "main": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -2.6,
+          -0.6,
+          0.25
+        ],
+        "right": [
+          2.6,
+          -0.6,
+          -0.25
+        ],
+        "back": [
+          0,
+          -5,
+          0
+        ]
+      },
+      "room": {
+        "main": [
+          0,
+          0,
+          0
+        ],
+        "left": [
+          -2.6,
+          -0.8,
+          0.25
+        ],
+        "right": [
+          2.6,
+          -0.8,
+          -0.25
+        ],
+        "back": [
+          0,
+          -3.2,
+          0
+        ]
+      }
+    },
+    "pieces": {
+      "house": {
+        "description": "Sobrado colorido com janelas, venezianas, floreiras e telhado (fachada larga = length, padrão 7 m). Fica 3,5 m atrás do ponto 'at'.",
+        "radius": 4.5,
+        "tall": true,
+        "params": "color (parede), length"
+      },
+      "shop": {
+        "description": "Loja: sobrado com placa (text) e toldo listrado (color2).",
+        "radius": 4.5,
+        "tall": true,
+        "params": "color, color2, text"
+      },
+      "church": {
+        "description": "Igreja com torre e sino.",
+        "radius": 6,
+        "tall": true,
+        "params": "color, color2 (telhado)"
+      },
+      "barn": {
+        "description": "Celeiro de madeira com porta em X.",
+        "radius": 5,
+        "tall": true,
+        "params": "color"
+      },
+      "windmill": {
+        "description": "Moinho de vento com pás girando.",
+        "radius": 3,
+        "tall": true
+      },
+      "wall": {
+        "description": "Muro baixo de pedra (length).",
+        "radius": 0.6,
+        "tall": false,
+        "params": "length, color"
+      },
+      "fence": {
+        "description": "Cerca de madeira (length).",
+        "radius": 0.5,
+        "tall": false,
+        "params": "length, color"
+      },
+      "tree": {
+        "description": "Árvore de copa redonda.",
+        "radius": 1.8,
+        "tall": true,
+        "params": "color"
+      },
+      "pine": {
+        "description": "Pinheiro.",
+        "radius": 1.8,
+        "tall": true,
+        "params": "color"
+      },
+      "bush": {
+        "description": "Arbusto.",
+        "radius": 1,
+        "tall": false,
+        "params": "color"
+      },
+      "rock": {
+        "description": "Pedra.",
+        "radius": 0.7,
+        "tall": false,
+        "params": "color"
+      },
+      "flowers": {
+        "description": "Canteiro de flores.",
+        "radius": 0.2,
+        "tall": false,
+        "params": "color"
+      },
+      "haystack": {
+        "description": "Monte de feno.",
+        "radius": 1.3,
+        "tall": false
+      },
+      "cactus": {
+        "description": "Cacto saguaro.",
+        "radius": 0.9,
+        "tall": true
+      },
+      "lamp": {
+        "description": "Lampião de rua.",
+        "radius": 0.4,
+        "tall": true
+      },
+      "well": {
+        "description": "Poço com telhadinho.",
+        "radius": 1.1,
+        "tall": true
+      },
+      "fountain": {
+        "description": "Chafariz com água.",
+        "radius": 1.8,
+        "tall": false
+      },
+      "bench": {
+        "description": "Banco de praça.",
+        "radius": 1.1,
+        "tall": false,
+        "params": "color"
+      },
+      "signpost": {
+        "description": "Placa em poste (text).",
+        "radius": 0.5,
+        "tall": true,
+        "params": "text, color"
+      },
+      "stall": {
+        "description": "Barraca de feira com toldo listrado e frutas.",
+        "radius": 1.6,
+        "tall": true,
+        "params": "color, color2"
+      },
+      "cafe": {
+        "description": "Mesa de café com guarda-sol listrado.",
+        "radius": 1.6,
+        "tall": true,
+        "params": "color, color2"
+      },
+      "cart": {
+        "description": "Carroça com sacos.",
+        "radius": 1.6,
+        "tall": false,
+        "params": "color"
+      },
+      "boat": {
+        "description": "Barco a vela.",
+        "radius": 1.8,
+        "tall": true,
+        "params": "color"
+      },
+      "barrels": {
+        "description": "Grupo de barris.",
+        "radius": 1,
+        "tall": false
+      },
+      "crates": {
+        "description": "Pilha de caixotes.",
+        "radius": 1.2,
+        "tall": false,
+        "params": "color"
+      },
+      "sacks": {
+        "description": "Sacos de grão.",
+        "radius": 0.8,
+        "tall": false,
+        "params": "color"
+      },
+      "luggage": {
+        "description": "Malas empilhadas.",
+        "radius": 0.7,
+        "tall": false
+      },
+      "coins": {
+        "description": "Pilha de moedas de ouro (use y para pôr em cima de mesa/balcão).",
+        "radius": 0.1,
+        "tall": false,
+        "params": "y"
+      },
+      "counter": {
+        "description": "Balcão de loja/farmácia.",
+        "radius": 1.2,
+        "tall": false,
+        "params": "color, color2 (tampo)"
+      },
+      "shelf": {
+        "description": "Prateleira cheia de frascos coloridos (farmácia, armazém).",
+        "radius": 1.3,
+        "tall": true,
+        "params": "color"
+      },
+      "bookshelf": {
+        "description": "Estante de livros.",
+        "radius": 1.1,
+        "tall": true
+      },
+      "table": {
+        "description": "Mesa de madeira.",
+        "radius": 1.1,
+        "tall": false,
+        "params": "color"
+      },
+      "chair": {
+        "description": "Cadeira.",
+        "radius": 0.4,
+        "tall": false,
+        "params": "color"
+      },
+      "stove": {
+        "description": "Fogão a lenha com chaminé.",
+        "radius": 0.8,
+        "tall": false
+      },
+      "bed": {
+        "description": "Cama.",
+        "radius": 1.2,
+        "tall": false,
+        "params": "color"
+      },
+      "chalkboard": {
+        "description": "Lousa com texto (text).",
+        "radius": 1.1,
+        "tall": true,
+        "params": "text"
+      },
+      "picture": {
+        "description": "Quadro na parede (encoste na parede).",
+        "radius": 0.1,
+        "tall": false,
+        "params": "color"
+      },
+      "window": {
+        "description": "Janela de parede (encoste na parede). v72a: \"open\": true = vista de dia (céu, árvores, casas) com luz quente entrando.",
+        "radius": 0.1,
+        "tall": false
+      },
+      "awning": {
+        "description": "v72a: toldo listrado na parede (mercado, loja, café). \"y\" = altura (ex.: 3), \"length\" = largura em metros (padrão 5), \"color\"/\"color2\" = listras.",
+        "radius": 0.1,
+        "tall": false
+      },
+      "door": {
+        "description": "Porta de parede (encoste na parede).",
+        "radius": 0.1,
+        "tall": false,
+        "params": "color"
+      },
+      "plant": {
+        "description": "Vaso de planta.",
+        "radius": 0.4,
+        "tall": false
+      },
+      "rug": {
+        "description": "Tapete (pode ficar sob os personagens).",
+        "radius": 0,
+        "tall": false,
+        "params": "color, color2"
+      },
+      "cabinet": {
+        "description": "Arquivo/armário baixo.",
+        "radius": 0.5,
+        "tall": false
+      },
+      "hanging_lamp": {
+        "description": "Luminária pendurada (use y ≈ 3.6).",
+        "radius": 0,
+        "tall": false,
+        "params": "y"
+      },
+      "bottles": {
+        "description": "Garrafas/frascos (use y para pôr em cima de mesa ou balcão: y 0.85 mesa, 1.12 balcão).",
+        "radius": 0.1,
+        "tall": false,
+        "params": "y"
+      },
+      "scale": {
+        "description": "Balança de pratos (use y para pôr no balcão).",
+        "radius": 0.1,
+        "tall": false,
+        "params": "y"
+      },
+      "bunting": {
+        "description": "Bandeirinhas penduradas (use y ≈ 4.5 e length).",
+        "radius": 0,
+        "tall": false,
+        "params": "y, length"
+      },
+      "tent": {
+        "description": "Barraca de lona (color = lona, color2 = chão).",
+        "radius": 2.2,
+        "tall": true
+      },
+      "campfire": {
+        "description": "Fogueira com pedras e fogo que ilumina em volta (noite).",
+        "radius": 0.8,
+        "tall": false
+      },
+      "torch": {
+        "description": "Tocha acesa num poste (luz quente).",
+        "radius": 0.2,
+        "tall": true
+      },
+      "lantern": {
+        "description": "Lampião aceso (use y para pendurar, ex.: y 2.8; color = metal).",
+        "radius": 0,
+        "tall": false,
+        "params": "y"
+      },
+      "bars": {
+        "description": "Grade de cela (length = largura; color).",
+        "radius": 0.1,
+        "tall": true,
+        "params": "length"
+      },
+      "bunk": {
+        "description": "Beliche de prisão.",
+        "radius": 1.1,
+        "tall": true
+      },
+      "beam": {
+        "description": "Escoramento de madeira (2 postes + viga), de mina.",
+        "radius": 0.3,
+        "tall": true
+      },
+      "rails": {
+        "description": "Trilho de mina ao longo de z (length).",
+        "radius": 0,
+        "tall": false,
+        "params": "length"
+      },
+      "mine_cart": {
+        "description": "Vagonete de mina (color).",
+        "radius": 1,
+        "tall": false
+      },
+      "vault_door": {
+        "description": "Porta redonda de cofre de banco (encoste na parede do fundo).",
+        "radius": 2.2,
+        "tall": true
+      },
+      "model": {
+        "description": "Modelo 3D: objeto baixado por search_3d_models/fetch_3d_model ({ \"type\": \"model\", \"model\": \"bananas\", \"size\": 0.3, \"at\": [x,z], \"y\": 1 } — y = altura, ex.: em cima do balcão/banca) ou arquivo .glb em public/models ({ \"type\": \"model\", \"file\": \"barril.glb\", \"at\": [1,-2], \"scale\": 1 }). Objeto pequeno (fruta, ferramenta) vai EM CIMA de um móvel com y, nunca jogado no chão.",
+        "radius": 0.8,
+        "tall": true,
+        "params": "file, scale"
+      },
+      "chains": {
+        "description": "Duas correntes de ferro penduradas (length = altura; y = de onde começam). \"moving\": true = elos correndo (o mecanismo está em movimento).",
+        "radius": 0.5,
+        "tall": true,
+        "params": "length, moving, color"
+      },
+      "bell": {
+        "description": "Sino de latão num suporte de parede (y≈0 no chão do suporte). \"moving\": true = sino balançando/tocando.",
+        "radius": 0.4,
+        "tall": true,
+        "params": "moving, color"
+      },
+      "counterweight": {
+        "description": "Contrapeso de ferro entre dois trilhos-guia, pendurado numa corrente. \"moving\": true = sobe/desce.",
+        "radius": 0.9,
+        "tall": true,
+        "params": "length, moving, color"
+      },
+      "ladder": {
+        "description": "Escada de ferro vertical (length = altura).",
+        "radius": 0.4,
+        "tall": true,
+        "params": "length, color"
+      },
+      "platform": {
+        "description": "Plataforma de manutenção de chapa com guarda-corpo (length = largura; use y para a altura).",
+        "radius": 2,
+        "tall": false,
+        "params": "length, color"
+      },
+      "grate": {
+        "description": "Grade metálica deslizante (porta da cabine). \"open\": true = puxada para o lado, passagem aberta.",
+        "radius": 0.2,
+        "tall": true,
+        "params": "length, open, color"
+      }
+    },
+    "rules": [
+      "Monte o lugar para a HISTÓRIA: 8 a 30 peças. Fundo cheio (z entre -4 e -15), laterais com algo, frente (lado da câmera) livre.",
+      "Nada em cima das marcas onde os personagens ficam (main [0,0], left [-2.6,-0.6], right [2.6,-0.6], back) e nada alto entre a câmera e as marcas (região z > 0.8 perto de x = 0).",
+      "Repita peças para dar vida (várias casas, várias árvores, vários barris), variando color e rot.",
+      "Rua: casas/lojas dos dois lados com rot 90 (esquerda, x ≈ -8) e -90 (direita, x ≈ 8), mais uma ou duas ao fundo.",
+      "Sala (room): móveis encostados no fundo e nas laterais; balcão em z ≈ -2.5 com coisas em cima usando y.",
+      "Use marks próprias (\"marks\": { \"balcao\": [x, z, yaw] }) quando a ação acontecer num ponto específico.",
+      "Rode generate_video_stills: o still de cada cena mostra o lugar montado. Corrija se algo tampar o personagem."
+    ]
+  },
+  "animals": {
+    "description": "Animais 3D animados (modelos CC0 já inclusos no app, nada é baixado). Na cena: \"animals\": [{\"type\": \"dog\", \"action\": \"run\", \"path\": \"across_right\", \"sound\": true}]. O som de cada bicho (latido, miado, relincho...) toca sozinho no instante pedido e o bicho reage na mesma hora.",
+    "types": {
+      "dog": {
+        "name": "cachorro",
+        "file": "dog.glb",
+        "height": 0.62,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "run": "Gallop",
+          "eat": "Eating",
+          "death": "Death",
+          "attack": "Attack"
+        },
+        "sound": "bark",
+        "gait": "paws",
+        "credit": "Quaternius · Ultimate Animated Animals (Shiba Inu)"
+      },
+      "cat": {
+        "name": "gato",
+        "file": "cat.glb",
+        "height": 0.42,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walking"
+        },
+        "sound": "meow",
+        "gait": "none",
+        "credit": "Quaternius · Animal Pack Vol.2"
+      },
+      "pigeon": {
+        "name": "pombo",
+        "file": "crow.glb",
+        "height": 0.3,
+        "clips": {
+          "idle": "stand",
+          "fly": "fly"
+        },
+        "sound": "coo",
+        "gait": "flap",
+        "kind": "bird",
+        "credit": "Teh_Bucket · Raven (CC0), pintado de pombo",
+        "colors": {
+          "raven_mat": "#8d96a8"
+        }
+      },
+      "rat": {
+        "name": "rato",
+        "file": "rat.glb",
+        "height": 0.22,
+        "clips": {
+          "idle": "Rat_Idle",
+          "walk": "Rat_Walk",
+          "run": "Rat_Run",
+          "jump": "Rat_Jump",
+          "attack": "Rat_Attack",
+          "death": "Rat_Death"
+        },
+        "sound": "squeak",
+        "gait": "none",
+        "credit": "Quaternius · Easy Animated Enemy Pack"
+      },
+      "horse": {
+        "name": "cavalo",
+        "file": "horse.glb",
+        "height": 1.65,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "run": "Run",
+          "jump": "Jump",
+          "death": "Death"
+        },
+        "sound": "neigh",
+        "gait": "hooves",
+        "credit": "Quaternius · Farm Animal Pack"
+      },
+      "cow": {
+        "name": "vaca",
+        "file": "cow.glb",
+        "height": 1.35,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "run": "Run",
+          "jump": "Jump",
+          "death": "Death"
+        },
+        "sound": "moo",
+        "gait": "hooves",
+        "credit": "Quaternius · Farm Animal Pack"
+      },
+      "pig": {
+        "name": "porco",
+        "file": "pig.glb",
+        "height": 0.75,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "run": "Run",
+          "jump": "Jump",
+          "death": "Death"
+        },
+        "sound": "oink",
+        "gait": "hooves",
+        "credit": "Quaternius · Farm Animal Pack"
+      },
+      "sheep": {
+        "name": "ovelha",
+        "file": "sheep.glb",
+        "height": 0.85,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "run": "Run",
+          "jump": "Jump",
+          "death": "Death"
+        },
+        "sound": "baa",
+        "gait": "hooves",
+        "credit": "Quaternius · Farm Animal Pack"
+      },
+      "chicken": {
+        "name": "galinha",
+        "file": "chicken.glb",
+        "height": 0.45,
+        "clips": {
+          "idle": "Idle2",
+          "walk": "Walk",
+          "eat": "Eating",
+          "death": "Dying"
+        },
+        "sound": "cluck",
+        "gait": "none",
+        "credit": "CDmir · Chicken (Kelgar) (CC0)"
+      },
+      "frog": {
+        "name": "sapo",
+        "file": "frog.glb",
+        "height": 0.24,
+        "clips": {
+          "idle": "Frog_Idle",
+          "jump": "Frog_Jump",
+          "attack": "Frog_Attack",
+          "death": "Frog_Death"
+        },
+        "sound": "croak",
+        "gait": "none",
+        "credit": "Quaternius · Easy Animated Enemy Pack"
+      },
+      "fish": {
+        "name": "peixe-palhaço",
+        "file": "fish.glb",
+        "height": 0.3,
+        "clips": {
+          "swim": "Swim"
+        },
+        "sound": "blub",
+        "gait": "none",
+        "kind": "fish",
+        "credit": "Quaternius · Animated Fish"
+      },
+      "koi": {
+        "name": "carpa",
+        "file": "koi.glb",
+        "height": 0.32,
+        "clips": {
+          "swim": "Swim"
+        },
+        "sound": "blub",
+        "gait": "none",
+        "kind": "fish",
+        "credit": "Quaternius · Animated Fish"
+      },
+      "bird": {
+        "name": "passarinho",
+        "file": "bird.glb",
+        "height": 0.24,
+        "clips": {
+          "fly": "ArmatureAction"
+        },
+        "sound": "tweet",
+        "gait": "flap",
+        "kind": "bird",
+        "credit": "Quaternius · Animals Pack (5 low poly animals)"
+      },
+      "crow": {
+        "name": "corvo",
+        "file": "crow.glb",
+        "height": 0.36,
+        "clips": {
+          "idle": "stand",
+          "fly": "fly"
+        },
+        "sound": "caw",
+        "gait": "flap",
+        "kind": "bird",
+        "credit": "Teh_Bucket · Raven (CC0)",
+        "colors": {
+          "raven_mat": "#2b2e3a"
+        }
+      },
+      "wolf": {
+        "name": "lobo",
+        "file": "wolf.glb",
+        "height": 0.9,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "run": "Gallop",
+          "eat": "Eating",
+          "death": "Death",
+          "attack": "Attack"
+        },
+        "sound": "howl",
+        "gait": "paws",
+        "credit": "Quaternius · Ultimate Animated Animals"
+      },
+      "fox": {
+        "name": "raposa",
+        "file": "fox.glb",
+        "height": 0.6,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "run": "Gallop",
+          "eat": "Eating",
+          "death": "Death",
+          "attack": "Attack"
+        },
+        "sound": "yip",
+        "gait": "paws",
+        "credit": "Quaternius · Ultimate Animated Animals"
+      },
+      "deer": {
+        "name": "cervo",
+        "file": "deer.glb",
+        "height": 1.55,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "run": "Gallop",
+          "eat": "Eating",
+          "death": "Death",
+          "attack": "Attack_Headbutt"
+        },
+        "sound": "bleat",
+        "gait": "hooves",
+        "credit": "Quaternius · Ultimate Animated Animals"
+      },
+      "zebra": {
+        "name": "zebra",
+        "file": "zebra.glb",
+        "height": 1.6,
+        "clips": {
+          "idle": "Idle",
+          "walk": "Walk",
+          "run": "Run",
+          "jump": "Jump",
+          "death": "Death"
+        },
+        "sound": "neigh",
+        "gait": "hooves",
+        "credit": "Quaternius · Farm Animal Pack"
+      },
+      "llama": {
+        "name": "lhama",
+        "file": "llama.glb",
+        "height": 1.6,
+        "clips": {
+          "idle": "Idle",
+          "jump": "Jump"
+        },
+        "sound": "none",
+        "gait": "hooves",
+        "credit": "Quaternius · Farm Animal Pack"
+      },
+      "turtle": {
+        "name": "tartaruga",
+        "file": "turtle.glb",
+        "height": 0.3,
+        "clips": {
+          "walk": "Walking-loop"
+        },
+        "sound": "none",
+        "gait": "none",
+        "credit": "Heathal · Turtle (CC0)"
+      }
+    },
+    "actions": {
+      "idle": "parado, respirando (padrão)",
+      "walk": "andando",
+      "run": "correndo/galopando",
+      "jump": "pulando",
+      "eat": "comendo/cheirando o chão",
+      "fly": "voando (aves)",
+      "swim": "nadando (peixes)",
+      "attack": "ataque/investida",
+      "death": "cai (desmaia/morre — cômico)"
+    },
+    "paths": {
+      "in_place": "fica no lugar (padrão das ações paradas)",
+      "across_right": "atravessa o quadro da esquerda para a direita",
+      "across_left": "atravessa da direita para a esquerda",
+      "toward": "vem em direção à câmera",
+      "away": "vai embora, de costas para a câmera"
+    },
+    "places": {
+      "with": "ao lado do personagem indicado em \"with\" (padrão quando há personagens)",
+      "front": "na frente dos personagens, perto da câmera",
+      "left": "à esquerda",
+      "right": "à direita",
+      "center": "no centro, um pouco atrás",
+      "behind": "atrás, ao fundo",
+      "far": "bem longe",
+      "sky": "no céu (aves)"
+    },
+    "fields": {
+      "type": "id do animal",
+      "action": "ação (ver actions; só as que o animal tem)",
+      "path": "trajeto (ver paths)",
+      "place": "onde fica (ver places)",
+      "with": "id do personagem que ele acompanha",
+      "count": "1 a 8 cópias em bando (pombos, ovelhas, galinhas, peixes)",
+      "sound": "true (logo no começo) ou segundos desde o início da tomada, ou lista de segundos",
+      "look": "id do personagem para quem olha",
+      "scale": "0.5 a 2 (exagero cômico)",
+      "color": "#rrggbb pinta o pelo principal"
+    },
+    "rules": [
+      "Use só os tipos da lista; não existem outros animais.",
+      "Cena só com animal: \"focus\": \"animals\" e o primeiro animal vira o assunto (close/medium/full funcionam).",
+      "Peixe só faz swim; aves voam com fly e place \"sky\" ou path across.",
+      "sound só quando o bicho faz barulho na história; o som sai no instante e o bicho reage junto.",
+      "Máximo 3 entradas em animals por cena."
+    ]
+  },
+  "human": {
+    "description": "Estilo humano (v5): personagem de proporção humana estilizada, definido por uma FICHA CANÔNICA aprovada pelo usuário na SÉRIE. Todos os campos são opcionais (há padrões), mas a ficha de um personagem da série deve ser completa.",
+    "fields": {
+      "kind": "\"human\" (padrão) ou \"animal\"",
+      "age": [
+        "child",
+        "teen",
+        "adult",
+        "elder"
+      ],
+      "body": [
+        "female",
+        "male"
+      ],
+      "skin": "#rrggbb (pele)",
+      "iris": "#rrggbb (olhos)",
+      "lips": "#rrggbb",
+      "hair": "#rrggbb (cor do cabelo)",
+      "hairHi": "#rrggbb (reflexo do cabelo)",
+      "hairStyle": [
+        "long_wavy",
+        "long_straight",
+        "bob",
+        "short",
+        "ponytail",
+        "bun",
+        "bald"
+      ],
+      "bangs": "true/false (franja)",
+      "facialHair": [
+        "none",
+        "stubble",
+        "beard",
+        "moustache"
+      ],
+      "top": {
+        "type": [
+          "romper",
+          "tshirt",
+          "tank",
+          "shirt",
+          "sweater",
+          "dress",
+          "suit"
+        ],
+        "color": "#rrggbb",
+        "pattern": [
+          "none",
+          "bows",
+          "stripes",
+          "dots",
+          "plaid"
+        ],
+        "patternColor": "#rrggbb",
+        "sleeves": [
+          "long",
+          "short",
+          "none"
+        ],
+        "accent": "#rrggbb (gravata do terno)"
+      },
+      "bottom": {
+        "type": [
+          "shorts",
+          "pants",
+          "skirt"
+        ],
+        "color": "#rrggbb"
+      },
+      "shoes": "#rrggbb",
+      "accessories": {
+        "pendant": "#rrggbb (cor da pedra) ou ausente",
+        "glasses": "#rrggbb (armação) ou ausente",
+        "earrings": "true/false"
+      },
+      "height": "0.85 a 1.15 (1 = 1,65 m; criança/baixo < 1)",
+      "build": "0.85 (magro) a 1.2 (forte)"
+    },
+    "expressions": [
+      "calm",
+      "neutral",
+      "smile",
+      "surprise",
+      "shock",
+      "angry",
+      "sad",
+      "worried"
+    ],
+    "poses": [
+      "down",
+      "hair",
+      "mouth",
+      "hip",
+      "wave",
+      "cross",
+      "point",
+      "think"
+    ],
+    "example": {
+      "body": "female",
+      "skin": "#efc6ad",
+      "iris": "#5c4a30",
+      "hair": "#4e0c14",
+      "hairStyle": "long_wavy",
+      "bangs": true,
+      "top": {
+        "type": "romper",
+        "color": "#eeeaee",
+        "pattern": "bows",
+        "patternColor": "#e26a96",
+        "sleeves": "long"
+      },
+      "shoes": "#d8b0b8",
+      "accessories": {
+        "pendant": "#3fe0ff"
+      }
+    },
+    "animalCanon": {
+      "description": "Ficha canônica de animal: { \"kind\": \"animal\", \"type\": <id de catalog.animals.types ou \"grincat\" (gato listrado do sorriso)>, \"color\"?: \"#rrggbb\" (pelo principal), \"scale\"?: 0.5–2 }. A folha mostra 4 ângulos e 4 ações."
+    },
+    "inScenes": "Estilo \"human\" (characterStyle \"human\"): cast[nome] = { canon: <ficha canônica>, voice? }. Atores aceitam expr e gesture (listas acima) além de eyes/mouth/armL/armR, que são convertidos. Animal do elenco: animals[] com \"who\" (sem type). Em séries o series_sync_episode monta isso sozinho quando todas as fichas estão aprovadas."
+  },
+  "actorThen": "\"then\": [{ \"at\": 1.2, \"eyes\": \"wide\", \"mouth\": \"open\", \"emotion\": \"sweat\" }] — muda expressão/braços/emoção no meio da tomada (segundos desde o início da tomada; até 4 trocas). Use em quase toda tomada com fala: o rosto reage à frase, e quem escuta também.",
+  "pianos": {
+    "_uso": "v72u — TRILHA DA ABA 2D: sempre piano bem baixinho. Escolha o que combina com o TEMA do vídeo e grave episodes/<ep>/sound.json { \"piano\": \"<id>\" } antes de generate_video_sound. Gerados pelo app (sem direitos de terceiros).",
+    "calmo": {
+      "nome": "Calmo",
+      "temas": "curiosidades leves, cotidiano, explicações, ciência do dia a dia",
+      "bpm": 66,
+      "tom": "D",
+      "acordes": [
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          9,
+          12,
+          16
+        ],
+        [
+          5,
+          9,
+          12
+        ],
+        [
+          7,
+          11,
+          14
+        ]
+      ],
+      "padrao": "valsa",
+      "melodia": 0.4
+    },
+    "misterio": {
+      "nome": "Mistério",
+      "temas": "\"e se...\", segredos, fatos estranhos, enigmas, descobertas",
+      "bpm": 72,
+      "tom": "D",
+      "acordes": [
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          8,
+          12,
+          15
+        ],
+        [
+          3,
+          7,
+          10
+        ],
+        [
+          10,
+          14,
+          17
+        ]
+      ],
+      "padrao": "arpejo",
+      "melodia": 0.3
+    },
+    "noite": {
+      "nome": "Noite",
+      "temas": "sono, sonhos, noite, cansaço, silêncio, espaço",
+      "bpm": 56,
+      "tom": "C",
+      "acordes": [
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          8,
+          12,
+          15
+        ],
+        [
+          5,
+          8,
+          12
+        ],
+        [
+          7,
+          11,
+          14
+        ]
+      ],
+      "padrao": "esparso",
+      "melodia": 0.5
+    },
+    "triste": {
+      "nome": "Triste",
+      "temas": "perda, saudade, solidão, arrependimento, injustiça",
+      "bpm": 54,
+      "tom": "A",
+      "acordes": [
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          5,
+          8,
+          12
+        ],
+        [
+          8,
+          12,
+          15
+        ],
+        [
+          7,
+          11,
+          14
+        ]
+      ],
+      "padrao": "acordes",
+      "melodia": 0.6
+    },
+    "alegre": {
+      "nome": "Alegre",
+      "temas": "comida, conquistas, humor, festa, bichos engraçados",
+      "bpm": 108,
+      "tom": "F",
+      "acordes": [
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          5,
+          9,
+          12
+        ],
+        [
+          7,
+          11,
+          14
+        ],
+        [
+          0,
+          4,
+          7
+        ]
+      ],
+      "padrao": "saltitante",
+      "melodia": 0.5
+    },
+    "fofo": {
+      "nome": "Fofo",
+      "temas": "crianças, filhotes, coisas pequenas, amizade, carinho",
+      "bpm": 92,
+      "tom": "G",
+      "acordes": [
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          9,
+          12,
+          16
+        ],
+        [
+          5,
+          9,
+          12
+        ],
+        [
+          7,
+          11,
+          14
+        ]
+      ],
+      "padrao": "caixinha",
+      "melodia": 0.7
+    },
+    "tenso": {
+      "nome": "Tenso",
+      "temas": "perigo, suspense, perseguição, contagem regressiva, medo",
+      "bpm": 88,
+      "tom": "E",
+      "acordes": [
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          0,
+          3,
+          8
+        ],
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          -1,
+          2,
+          7
+        ]
+      ],
+      "padrao": "ostinato",
+      "melodia": 0.2
+    },
+    "esperanca": {
+      "nome": "Esperança",
+      "temas": "superação, motivação, recomeço, trabalho duro, sonhos realizados",
+      "bpm": 76,
+      "tom": "C",
+      "acordes": [
+        [
+          5,
+          9,
+          12
+        ],
+        [
+          7,
+          11,
+          14
+        ],
+        [
+          9,
+          12,
+          16
+        ],
+        [
+          0,
+          4,
+          7
+        ]
+      ],
+      "padrao": "arpejo",
+      "melodia": 0.4
+    },
+    "epico": {
+      "nome": "Épico",
+      "temas": "história, grandes feitos, guerras, reis, invenções que mudaram o mundo",
+      "bpm": 70,
+      "tom": "D",
+      "acordes": [
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          8,
+          12,
+          15
+        ],
+        [
+          3,
+          7,
+          10
+        ],
+        [
+          10,
+          14,
+          17
+        ]
+      ],
+      "padrao": "acordes",
+      "melodia": 0.5
+    },
+    "nostalgia": {
+      "nome": "Nostalgia",
+      "temas": "passado, infância, lembranças, como era antigamente",
+      "bpm": 62,
+      "tom": "E",
+      "acordes": [
+        [
+          0,
+          4,
+          7,
+          11
+        ],
+        [
+          9,
+          12,
+          16,
+          19
+        ],
+        [
+          5,
+          9,
+          12,
+          16
+        ],
+        [
+          7,
+          11,
+          14,
+          17
+        ]
+      ],
+      "padrao": "valsa",
+      "melodia": 0.5
+    }
+  }
+}

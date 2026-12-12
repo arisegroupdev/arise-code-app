@@ -1,0 +1,77 @@
+{
+  "episode_id": "av-test-01",
+  "mix_notes": {
+    "dialogue_priority": "if dialogue is added, keep intelligibility first",
+    "music": "light playful underscore; duck out or reduce during key sound effects",
+    "effects": "short, distinct cues; avoid repeating identical effects"
+  },
+  "cues": [
+    {
+      "time": 0.0,
+      "shot": "s01",
+      "cue": "soft room tone",
+      "duration": 3.0
+    },
+    {
+      "time": 3.4,
+      "shot": "s02",
+      "cue": "small discovery sparkle",
+      "duration": 0.4
+    },
+    {
+      "time": 6.3,
+      "shot": "s03",
+      "cue": "box shake 1",
+      "duration": 0.25
+    },
+    {
+      "time": 7.2,
+      "shot": "s03",
+      "cue": "box shake 2",
+      "duration": 0.25
+    },
+    {
+      "time": 9.5,
+      "shot": "s04",
+      "cue": "quiet suspense accent",
+      "duration": 0.5
+    },
+    {
+      "time": 12.6,
+      "shot": "s05",
+      "cue": "soft movement cue",
+      "duration": 0.35
+    },
+    {
+      "time": 15.2,
+      "shot": "s06",
+      "cue": "short pop",
+      "duration": 0.35
+    },
+    {
+      "time": 16.0,
+      "shot": "s06",
+      "cue": "light confetti rustle, if supported",
+      "duration": 0.8
+    },
+    {
+      "time": 18.2,
+      "shot": "s07",
+      "cue": "staggered reaction accents",
+      "duration": 0.5
+    },
+    {
+      "time": 21.6,
+      "shot": "s08",
+      "cue": "toy duck squeak",
+      "duration": 0.3
+    },
+    {
+      "time": 22.4,
+      "shot": "s08",
+      "cue": "soft laughter or approved vocal asset",
+      "duration": 1.0
+    }
+  ],
+  "status": "planning_only; audio assets not generated"
+}

@@ -1,0 +1,59 @@
+{
+ "voice": "am_michael",
+ "speed": 1,
+ "total": 3.62,
+ "shots": [
+  {
+   "id": 1,
+   "start": 0,
+   "end": 3.56,
+   "words": [
+    {
+     "w": "Hello!",
+     "start": 0,
+     "end": 0.681
+    },
+    {
+     "w": "This",
+     "start": 0.681,
+     "end": 0.961
+    },
+    {
+     "w": "is",
+     "start": 0.961,
+     "end": 1.111
+    },
+    {
+     "w": "a",
+     "start": 1.111,
+     "end": 1.241
+    },
+    {
+     "w": "local",
+     "start": 1.241,
+     "end": 1.651
+    },
+    {
+     "w": "Kokoro",
+     "start": 1.651,
+     "end": 2.151
+    },
+    {
+     "w": "voice",
+     "start": 2.151,
+     "end": 2.551
+    },
+    {
+     "w": "generation",
+     "start": 2.551,
+     "end": 3.181
+    },
+    {
+     "w": "test.",
+     "start": 3.181,
+     "end": 3.56
+    }
+   ]
+  }
+ ]
+}

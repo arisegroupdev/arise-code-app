@@ -1,0 +1,27 @@
+// receitas ffmpeg (lavfi) do acervo base — geradas no PC do usuário, sem download
+module.exports = {
+  'sino': 'aevalsrc=0.5*(sin(2*PI*660*t)+0.5*sin(2*PI*1320*t)+0.3*sin(2*PI*1983*t))*exp(-2.2*t):d=2.5',
+  'sino-grave': 'aevalsrc=0.6*(sin(2*PI*220*t)+0.6*sin(2*PI*440*t)+0.3*sin(2*PI*663*t))*exp(-1.3*t):d=4',
+  'correntes': 'anoisesrc=d=1.4:c=white:a=0.35,bandpass=f=3200:w=1500,tremolo=f=14:d=0.9,afade=t=out:st=0.7:d=0.7',
+  'metal-batida': 'aevalsrc=0.7*(sin(2*PI*410*t)+0.6*sin(2*PI*1130*t)+0.4*sin(2*PI*2650*t))*exp(-9*t):d=1.2',
+  'metal-rangido': 'aevalsrc=0.4*sin(2*PI*(180+120*sin(2*PI*1.3*t))*t)*(0.6+0.4*sin(2*PI*23*t)):d=2,afade=t=out:st=1.4:d=0.6',
+  'impacto': 'aevalsrc=0.9*sin(2*PI*(70-35*t)*t)*exp(-5*t):d=1.3',
+  'explosao': 'anoisesrc=d=2.5:c=brown:a=1,lowpass=f=500,afade=t=out:st=0.1:d=2.4,volume=2',
+  'passos': 'anoisesrc=d=2:c=brown:a=0.9,lowpass=f=380,tremolo=f=2.2:d=1,afade=t=out:st=1.5:d=0.5',
+  'corrida': 'anoisesrc=d=2.5:c=brown:a=0.9,lowpass=f=450,tremolo=f=5:d=1,afade=t=out:st=2:d=0.5',
+  'porta-rangendo': 'aevalsrc=0.35*sin(2*PI*(300+250*t)*t)*(0.5+0.5*sin(2*PI*31*t)):d=1.6,highpass=f=200,afade=t=out:st=1.1:d=0.5',
+  'porta-batendo': 'anoisesrc=d=0.8:c=brown:a=1,lowpass=f=600,afade=t=out:st=0.05:d=0.7,volume=1.6',
+  'vento': 'anoisesrc=d=5:c=pink:a=0.3,lowpass=f=600,tremolo=f=0.3:d=0.6,afade=t=in:d=1,afade=t=out:st=3.5:d=1.5',
+  'chuva': 'anoisesrc=d=6:c=white:a=0.18,highpass=f=1500,lowpass=f=7000,afade=t=in:d=1,afade=t=out:st=4.5:d=1.5',
+  'trovao': 'anoisesrc=d=4:c=brown:a=1,lowpass=f=300,afade=t=in:d=0.1,afade=t=out:st=0.6:d=3.4,volume=2.2',
+  'coracao': 'aevalsrc=0.9*sin(2*PI*55*t)*(exp(-25*mod(t\\,0.85))+0.7*exp(-25*mod(t-0.22\\,0.85))*gte(mod(t\\,0.85)\\,0.22)):d=4',
+  'respiracao': 'anoisesrc=d=3.5:c=pink:a=0.35,bandpass=f=900:w=700,tremolo=f=0.55:d=1,afade=t=out:st=2.8:d=0.7',
+  'whoosh': 'anoisesrc=d=0.9:c=pink:a=0.7,bandpass=f=1200:w=1600,afade=t=in:d=0.45,afade=t=out:st=0.45:d=0.45',
+  'tensao-subindo': 'aevalsrc=0.25*(sin(2*PI*(80+220*t/4)*t)+0.5*sin(2*PI*(121+330*t/4)*t)):d=4,afade=t=in:d=2.5,afade=t=out:st=3.7:d=0.3',
+  'relogio': 'aevalsrc=0.6*sin(2*PI*2200*t)*exp(-120*mod(t\\,0.5)):d=4',
+  'gota': 'aevalsrc=0.6*sin(2*PI*(700+900*t)*t)*exp(-30*t):d=0.4',
+  'vidro-quebrando': 'anoisesrc=d=1.3:c=white:a=0.8,highpass=f=2500,afade=t=out:st=0.05:d=1.2',
+  'fogo': 'anoisesrc=d=5:c=brown:a=0.4,lowpass=f=900,tremolo=f=9:d=0.7,afade=t=in:d=0.6,afade=t=out:st=4:d=1',
+  'suspense-grave': 'aevalsrc=0.3*sin(2*PI*41*t)+0.2*sin(2*PI*61.7*t):d=6,afade=t=in:d=1.5,afade=t=out:st=4.5:d=1.5',
+  'estalo': 'aevalsrc=0.9*sin(2*PI*1800*t)*exp(-60*t)+0.5*sin(2*PI*300*t)*exp(-30*t):d=0.5'
+}

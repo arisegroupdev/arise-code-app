@@ -1,0 +1,194 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "id": "video-production",
+      "name": "Produção audiovisual",
+      "status": "active",
+      "specialists": [
+        "creative",
+        "remotion"
+      ],
+      "purpose": "Conduz o pipeline de referência, conceito, Bíblia, roteiro, storyboard, produção e QA.",
+      "file": "video-production/SKILL.md",
+      "description": "Conduz o pipeline de referência, conceito, Bíblia, roteiro, storyboard, produção e QA.",
+      "triggers": [
+        "criar roteiro audiovisual",
+        "produzir episodio",
+        "planejar storyboard",
+        "criar biblia da serie",
+        "criar video",
+        "produzir video",
+        "fazer video pelo chat",
+        "criar animação",
+        "produzir animação",
+        "quero criar um video",
+        "status do video",
+        "ver status do video",
+        "ver progresso do video",
+        "continuar renderizacao",
+        "retomar producao audiovisual",
+        "abrir video pronto"
+      ]
+    },
+    {
+      "id": "reference-video-intelligence",
+      "name": "Inteligência de vídeo de referência",
+      "status": "active",
+      "specialists": [
+        "creative",
+        "development"
+      ],
+      "purpose": "Analisa vídeos de referência com amostragem de quadros, cortes, metadados e áudio.",
+      "file": "reference-video-intelligence/SKILL.md",
+      "description": "Analisa vídeos de referência com amostragem de quadros, cortes, metadados e áudio.",
+      "triggers": [
+        "analisar video de referencia",
+        "extrair quadros do video",
+        "medir cortes do video",
+        "analisar metadados do video"
+      ]
+    },
+    {
+      "id": "development",
+      "name": "Desenvolvimento de software",
+      "status": "active",
+      "specialists": [
+        "development",
+        "core"
+      ],
+      "purpose": "Arquitetura, funcionalidades, integrações, testes e entrega.",
+      "file": "development/SKILL.md",
+      "description": "Arquitetura, funcionalidades, integrações, testes e entrega.",
+      "triggers": [
+        "corrigir codigo",
+        "implementar funcionalidade",
+        "compilar o projeto",
+        "corrigir erro de codigo"
+      ]
+    },
+    {
+      "id": "general",
+      "name": "Planejamento geral",
+      "status": "active",
+      "specialists": [
+        "core",
+        "creative",
+        "development"
+      ],
+      "purpose": "Organização de projetos, pesquisa, entregáveis e etapas.",
+      "file": "general/SKILL.md",
+      "description": "Organização de projetos, pesquisa, entregáveis e etapas.",
+      "triggers": [
+        "teste do executor de scripts",
+        "diagnostico do skill engine",
+        "teste do skill engine",
+        "testar o executor de scripts",
+        "teste de execucao de skills",
+        "diagnostico de skills"
+      ]
+    },
+    {
+      "id": "animated-shorts",
+      "name": "Animated Shorts",
+      "status": "active",
+      "specialists": [
+        "creative",
+        "remotion"
+      ],
+      "purpose": "Motor de Shorts animados com Three.js, personagens cartum 3D e Remotion; também possui composição longa 16:9.",
+      "file": "animated-shorts/SKILL.md",
+      "description": "Produz histórias animadas em código com voz Kokoro, música e efeitos originais.",
+      "triggers": [
+        "animated shorts",
+        "short animado em 3d",
+        "short animado com remotion",
+        "historia animada vertical",
+        "estilo ricks clips",
+        "criar curta animado"
+      ]
+    },
+    {
+      "id": "personagens-3d",
+      "name": "Personagens Cartoon 3D",
+      "file": "personagens-3d/SKILL.md",
+      "description": "Cria e dirige o elenco cartum 3D dos shorts animados: silhuetas distintas, expressões, gestos e poses em cada cena.",
+      "purpose": "Personagens 3D no estilo cartum (cabeça grande, corpo de feijão, membros finos, chapéus) para o motor Animated Shorts, com folha de elenco 3D.",
+      "specialists": [
+        "creative",
+        "remotion"
+      ],
+      "status": "active",
+      "version": "1.0",
+      "triggers": [
+        "personagens 3d",
+        "personagens cartoon 3d",
+        "elenco 3d",
+        "criar personagens do short",
+        "personagens iguais ao video de referencia",
+        "melhorar personagens"
+      ]
+    },
+    {
+      "id": "arise",
+      "name": "ARISE — Audiovisual Intelligence",
+      "status": "active",
+      "specialists": [
+        "creative",
+        "remotion"
+      ],
+      "purpose": "Direção audiovisual inteligente: analisa referências autorizadas, cria planos originais, storyboard, atuação, câmera, continuidade e controle de qualidade com execução consciente do motor.",
+      "file": "arise/SKILL.md",
+      "description": "Skill de direção audiovisual e controle de qualidade; orienta a produção sem substituir o motor de renderização.",
+      "triggers": [
+        "arise",
+        "skill arise",
+        "audiovisual intelligence",
+        "direção audiovisual",
+        "direcao audiovisual",
+        "analisar referência audiovisual",
+        "analisar video de referencia para storyboard",
+        "planejar storyboard audiovisual",
+        "direção de cena",
+        "expressões e atuação",
+        "av-test-01",
+        "a caixa que espirrava"
+      ]
+    },
+    {
+      "id": "img2threejs",
+      "name": "ARISE THREE · img2threejs",
+      "status": "active",
+      "purpose": "Reconstrução 3D procedural por imagem ou texto, com geometria real, preview local e autocorreção visual.",
+      "description": "Skill de reconstrução procedural Three.js integrada ao modo ARISE THREE.",
+      "file": "img2threejs/SKILL.md",
+      "version": "2.0.1",
+      "triggers": [
+        "arise three",
+        "arise three 3d",
+        "reconstruir imagem em 3d",
+        "criar modelo 3d procedural",
+        "modelo three.js por imagem",
+        "image to threejs",
+        "img2threejs"
+      ]
+    },
+    {
+      "id": "curtas",
+      "name": "CURTAS",
+      "status": "active",
+      "specialists": [
+        "creative"
+      ],
+      "purpose": "Prompt mestre da aba CURTAS: roteiro + narração viram curtas verticais em imagens com personagem fixo, skin, cenários, direção de câmera, efeitos e legenda palavra por palavra.",
+      "file": "curtas/SKILL.md",
+      "description": "Curtas verticais em imagens (Shorts, Reels, TikTok) a partir de roteiro e narração. Selecionada automaticamente na aba CURTAS.",
+      "version": "1.0.0",
+      "triggers": [
+        "curtas",
+        "curta em imagens",
+        "short em imagens"
+      ]
+    }
+  ]
+}

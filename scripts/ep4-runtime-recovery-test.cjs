@@ -1,0 +1,56 @@
+'use strict'
+const assert = require('node:assert/strict')
+const fs = require('node:fs/promises')
+const os = require('node:os')
+const path = require('node:path')
+const { AudiovisualEngineRegistry } = require('../electron/audiovisual-engines.cjs')
+const { createVideoProduction } = require('../electron/video-production.cjs')
+
+async function main() {
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'arise-ep4-runtime-'))
+  try {
+    const skills = path.join(temp, 'skills')
+    const kit = path.join(skills, 'animated-shorts', 'kit')
+    const projectRoot = path.join(temp, 'projects', 'projectA')
+    const engineRoot = path.join(projectRoot, 'video-production', 'animated-shorts')
+    await fs.mkdir(path.join(kit, 'src'), { recursive: true })
+    await fs.mkdir(path.join(engineRoot, 'node_modules', 'remotion'), { recursive: true })
+    await fs.mkdir(path.join(engineRoot, 'node_modules', '@remotion', 'cli'), { recursive: true })
+    await fs.mkdir(path.join(engineRoot, 'episodes', 'ep4a'), { recursive: true })
+    await fs.mkdir(path.join(engineRoot, 'src', 'ep4a'), { recursive: true })
+    await fs.writeFile(path.join(skills, 'video-engines.json'), JSON.stringify({ schemaVersion: 1, engines: [{ id: 'animated-shorts', skillId: 'animated-shorts', name: 'Animated Shorts', aspectRatios: ['9:16'], nativeOutput: 'MP4', runtime: { node: true, python: false, ffmpeg: false, packages: ['remotion', '@remotion/cli'] }, entrypoints: { short: { path: 'kit/src/index.ts', composition: 'Short' } } }] }))
+    await fs.writeFile(path.join(kit, 'package.json'), JSON.stringify({ dependencies: { remotion: '4.0.0', '@remotion/cli': '4.0.0' } }))
+    await fs.writeFile(path.join(kit, 'src', 'index.ts'), 'export {}')
+    await fs.writeFile(path.join(engineRoot, '.arise-video-project.json'), JSON.stringify({ projectId: 'projectA', engineId: 'animated-shorts' }))
+    await fs.writeFile(path.join(engineRoot, 'package.json'), JSON.stringify({ dependencies: { remotion: '4.0.0', '@remotion/cli': '4.0.0' } }))
+    await fs.writeFile(path.join(engineRoot, 'package-lock.json'), '{}')
+    await fs.writeFile(path.join(engineRoot, 'src', 'index.ts'), 'export {}')
+    await fs.writeFile(path.join(engineRoot, 'node_modules', 'remotion', 'package.json'), JSON.stringify({ name: 'remotion', version: '4.0.534' }))
+    await fs.writeFile(path.join(engineRoot, 'node_modules', '@remotion', 'cli', 'package.json'), JSON.stringify({ name: '@remotion/cli', version: '4.0.534' }))
+    await fs.writeFile(path.join(engineRoot, 'episodes', 'ep4a', 'story.md'), '# Original branch story')
+
+    const registry = new AudiovisualEngineRegistry({ skillsDirectory: skills, projectRoot: async id => path.join(temp, 'projects', id) })
+    const report = await registry.inspect('animated-shorts', 'projectA')
+    assert.equal(report.project.markerValid, true)
+    assert.equal(report.packages.find(item => item.name === 'remotion').installedInProject, true)
+    assert.equal(report.packages.find(item => item.name === '@remotion/cli').installedInProject, true)
+    assert.equal(report.runtimes.find(item => item.id === 'node').available, true)
+    assert.equal(report.missingRuntime.includes('python'), false)
+
+    const video = createVideoProduction({ skillsDirectory: skills, projectRoot: async () => projectRoot, dataDirectory: path.join(temp, 'appdata') })
+    const updated = await video.writeEpisodeFile('projectA', 'animated-shorts', 'episodes/ep4a/story.md', '# Rebuilt from scratch', 'update')
+    assert.equal(updated.saved, true)
+    assert.equal(updated.verification.status, 'verified')
+    assert.ok(updated.backup)
+    assert.equal(await fs.readFile(path.join(engineRoot, 'episodes', 'ep4a', 'story.md'), 'utf8'), '# Rebuilt from scratch')
+    const backupPath = path.join(temp, 'appdata', updated.backup)
+    assert.equal(await fs.readFile(backupPath, 'utf8'), '# Original branch story')
+
+    console.log('EP4 isolated-branch update with automatic backup: PASS')
+    console.log('Project-scoped Remotion package detection: PASS')
+    console.log('Node runtime resolution; Python correctly optional for Animated Shorts: PASS')
+  } finally {
+    await fs.rm(temp, { recursive: true, force: true })
+  }
+}
+main().catch(error => { console.error(error); process.exitCode = 1 })

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "problema": "ep2b: a Miku disse 'o prisioneiro está com uniforme laranja', mas na folha ele estava cinza; a folha mostra o mesmo personagem em 4 expressões e o usuário achou que estava 'tudo igual'.",
+      "regra": "Antes de afirmar o que a imagem mostra, confira o scenes.json (coat = cor do figurino do roteiro; laranja ≈ #e8742a). Ao mostrar a folha de elenco, explique em uma linha que cada personagem aparece em 4 expressões de teste."
+    },
+    {
+      "problema": "ep2 v2: 52 cortes em 58 s (tomadas de ~1 s) e zoom rápido/exagerado; o usuário achou cansativo.",
+      "regra": "Tomadas de 2–3 s (5–8 palavras). Movimento padrão static ou push_in suave; whip_in/swoop no máximo 2 vezes, só em impacto."
+    },
+    {
+      "problema": "ep2 v2: as imagens pareciam sempre iguais (mesmo lugar, mesmo ângulo, mesmo rosto).",
+      "regra": "Varie a cada tomada: tamanho (close/medium/full), ângulo (low/high/left/right) e assunto (objeto em close, mãos, correntes, sino). Nunca 3 tomadas seguidas iguais; pelo menos 3 ângulos no vídeo; mostre outro ponto de vista do lugar (o poço, a plataforma) quando a história permitir."
+    },
+    {
+      "problema": "ep2 v2: chiado e som agudo o vídeo todo (pizzicato brilhante, sino agudo, gotas de suor repetidas, trilha alta).",
+      "regra": "Em história de suspense/noite use mood suspense (pad grave); trilha 13 dB abaixo da voz; o suor (sweat) não deve aparecer em quase toda tomada — use variedade de emoções."
+    },
+    {
+      "problema": "ep2 'Ele tinha uma única chance': a história era uma cela-elevador e o vídeo virou uma mina com trilhos e vagão.",
+      "regra": "Entenda o cenário ANTES do scenes.json: cada local da história vira um item em plano.cenario.locais com a descrição do roteiro e a base que combina (cela-elevador = elevator_cell; prisão = cell; mina = mine). Nunca troque o lugar da história por outro só porque tem mais peças."
+    },
+    {
+      "problema": "ep2: correntes, sino, contrapeso e escada não existiam no catálogo e foram 'sugeridos' com trilhos e vigas sem avisar.",
+      "regra": "Objeto ou local da história que não existe no catálogo: PARE e pergunte ao usuário (substituir, cortar ou adicionar modelo .glb) antes dos stills. Nunca substitua escondido."
+    },
+    {
+      "problema": "ep2: o personagem ria em 'Hope faded', 'was sinking' e 'The lock shut'; rosto roxo de raiva com sorriso.",
+      "regra": "A expressão segue o sentido da frase: fracasso/medo/perda = eyes wide|sad|half + mouth frown|o|wavy + sweat|tears; nunca happy/smile/grin/sparkle nessas falas. Raiva = angry + frown|teeth, nunca com sorriso."
+    },
+    {
+      "problema": "ep2: cinco planos seguidos só de cenário vazio (chão, paredes).",
+      "regra": "Todo plano mostra o protagonista reagindo ou um OBJETO da história em close (focus props). No máximo 1 plano sem personagem seguido e no máximo 25% do vídeo."
+    },
+    {
+      "problema": "ep2: 'barba por fazer' virou barba cheia preta cobrindo metade do rosto.",
+      "regra": "Barba por fazer = stubble: true; barba curta = beard: true (fica só no queixo). Leia o figurino do roteiro ao pé da letra."
+    },
+    {
+      "problema": "ep2: volume −10,5 LUFS (alto) e música sumindo nos vãos entre falas.",
+      "regra": "O render normaliza o volume para −14 LUFS sozinho; se as medidas ainda derem NÃO no som, ajuste sound.json (music, bedDb) e gere o som de novo antes de entregar."
+    },
+    {
+      "problema": "ep2: a Miku aprovou os stills com checklist todo ✅ apesar dos erros.",
+      "regra": "Na revisão dos stills, responda para CADA tomada: a emoção bate com a frase? o objeto citado aparece? o lugar é o do roteiro? o personagem está grande e com o rosto inteiro no quadro? Só peça aprovação quando tudo for SIM."
+    },
+    {
+      "problema": "Samurai: narração falando da câmera ('the camera widens...').",
+      "regra": "A narração conta a história; nunca descreve câmera, plano ou cena."
+    },
+    {
+      "problema": "Samurai: gramado verde de dia genérico numa história noturna de acampamento.",
+      "regra": "Época, lugar e horário vêm do roteiro: noite = time night; acampamento = camp; dentro da barraca = tent_in."
+    },
+    {
+      "problema": "Samurai: vídeo terminou antes do desfecho do roteiro e não emendou no começo.",
+      "regra": "Conte até o desfecho; a última tomada volta ao lugar e ao personagem da primeira para o loop."
+    }
+  ]
+}

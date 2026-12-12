@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "engines": [
+    {
+      "id": "animated-shorts",
+      "skillId": "animated-shorts",
+      "name": "Animated Shorts",
+      "status": "setup_required",
+      "aspectRatios": [
+        "9:16",
+        "16:9"
+      ],
+      "nativeOutput": "MP4",
+      "runtime": {
+        "node": true,
+        "python": false,
+        "ffmpeg": true,
+        "packages": [
+          "remotion",
+          "@remotion/cli",
+          "three",
+          "@react-three/fiber"
+        ]
+      },
+      "entrypoints": {
+        "skill": "kit/.claude/skills/animated-shorts/SKILL.md",
+        "project": "kit/package.json",
+        "short": {
+          "path": "kit/src/index.ts",
+          "composition": "Short"
+        },
+        "long": {
+          "path": "kit/src/index.ts",
+          "composition": "Long"
+        }
+      },
+      "notes": [
+        "Código-fonte do motor em skills/animated-shorts/kit (somente leitura); cada projeto recebe uma cópia em video-production/animated-shorts.",
+        "Episódios novos são montados por dados: episodes/<ep>/shots.json (falas) + scenes.json (cenas, vocabulário em src/scene/catalog.json). O agente não escreve código.",
+        "Composições Remotion em kit/src/Root.tsx: Short (9:16), Long (16:9), Short16x9, Shot e ShotWide; o episódio é escolhido pelos props, nunca editando Root.tsx.",
+        "Scripts: scripts/stills.mjs (stills com checagem de tipos), scripts/render.mjs (render + validação FFprobe), scripts/voice.mjs (Kokoro), scripts/sound.mjs.",
+        "Dependências próprias ficam em kit/node_modules (instaladas por projeto); as do aplicativo raiz não as substituem.",
+        "Python não é requisito do pipeline Animated Shorts/Remotion."
+      ]
+    }
+  ]
+}

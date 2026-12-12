@@ -1,0 +1,1 @@
+﻿Stretchy Studio (MIT, github.com/MangoLion/stretchystudio), versao f3ad239 (26/04/2026), montado com o painel ARISE (public/arise-bridge.js + window.__arise em EditorLayout.jsx). Codigo-fonte: %APPDATA%\arise-code\tools\stretchy-studio. Para remontar: npx vite build --base=./ e copiar dist para esta pasta.
