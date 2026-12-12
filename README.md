@@ -6,7 +6,7 @@ Programa para Windows que cria vídeos curtos animados com a assistente Miku.
 
 ## Como instalar
 
-1. Baixe o arquivo **ARISE-CODE-Instalador.exe** na página [Releases](../../releases/latest).
+1. **[Baixar o ARISE CODE para Windows](https://github.com/arisegroupdev/arise-code-app/releases/latest/download/ARISE-CODE-Instalador.exe)** (cerca de 254 MB).
 2. Dê dois cliques nele.
 3. Se o Windows mostrar **"O Windows protegeu o computador"**, clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o instalador não tem assinatura digital paga.
 4. Escolha a pasta e conclua. Não precisa de senha de administrador.
