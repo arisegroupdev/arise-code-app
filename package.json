@@ -46,7 +46,8 @@
       "vendor/**/*",
       "!skills/animated-shorts/kit/out/**",
       "!**/__pycache__/**",
-      "!dist/mika-canonical.png"
+      "!dist/mika-canonical.png",
+      "LICENSE"
     ],
     "win": {
       "target": [
@@ -73,6 +74,9 @@
         "from": "runtime",
         "to": "runtime"
       }
-    ]
-  }
+    ],
+    "copyright": "© 2026 Rezin Arise. Todos os direitos reservados."
+  },
+  "author": "Rezin Arise",
+  "license": "UNLICENSED"
 }

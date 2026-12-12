@@ -1,5 +1,7 @@
 # ARISE CODE
 
+**Criado por Rezin Arise.** © 2026 Todos os direitos reservados — veja o arquivo [LICENSE](LICENSE).
+
 Programa para Windows que cria vídeos curtos animados com a assistente Miku.
 
 ## Como instalar

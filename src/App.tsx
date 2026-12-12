@@ -1407,7 +1407,7 @@ ${text}` : text
 
       <div className="sidebar-bottom">
         <div className="profile-avatar">A</div>
-        {sidebarOpen && <div className="profile-info"><strong>ARISE Workspace</strong><span>Ambiente local</span></div>}
+        {sidebarOpen && <div className="profile-info"><strong>ARISE Workspace</strong><span>Criado por Rezin Arise</span></div>}
         <button className="tiny-icon" title="Configurações" onClick={() => setPage('settings')}><Settings size={16}/></button>
       </div>
     </aside>
@@ -1672,6 +1672,7 @@ ${text}` : text
               <small>{group.title}</small>
               {group.items.map(item => <button key={item.id} className={personalizationTab === item.id ? 'active' : ''} onClick={() => { setPersonalizationTab(item.id); try { localStorage.setItem('arise-settings-section', item.id) } catch {} }}>{item.icon}<span>{item.id}</span></button>)}
             </div>)}
+            <small style={{ display: 'block', marginTop: 18, opacity: .55 }}>© 2026 Rezin Arise<br/>Todos os direitos reservados</small>
           </nav>
           <section className="settings-content">
           {(() => { const sec = SETTINGS_GROUPS.flatMap(g => g.items).find(x => x.id === personalizationTab) ?? SETTINGS_GROUPS[0].items[0]; return <header className="settings-content-head"><h2>{sec.id}</h2><p>{sec.desc}</p></header> })()}
