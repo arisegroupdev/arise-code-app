@@ -41,8 +41,19 @@ function createBatchEditor({ dataDir, openAIFetch, readOpenAIKey, model = 'gpt-6
   }
   async function dataUrl(file, mime) { try { return `data:${mime};base64,${(await fs.readFile(file)).toString('base64')}` } catch { return '' } }
 
+  /** v73k: prévia do cartão com a arte do editor, tirada de um quadro do PRÓPRIO vídeo. */
+  async function previaArte(it) {
+    const previa = path.join(dir('artes'), `${it.id}-previa.jpg`)
+    await run(ffmpeg, ['-loglevel', 'error', '-y', '-ss', String(Math.min(1, (it.segundos || 0) / 3)), '-i', it.arquivo, '-i', it.arte.baixo, '-i', it.arte.cima,
+      '-filter_complex', `${filtroArte(it.design)};[v]scale=360:-2[p]`, '-map', '[p]', '-frames:v', '1', '-q:v', '4', previa], 60000)
+    it.arte.previa = previa
+  }
+
   async function state() {
     const lote = await readLote()
+    let novas = 0 // arte aplicada sem prévia: monta agora
+    for (const it of lote) if (it.design && it.arte?.cima && !it.arte.previa) await previaArte(it).then(() => novas++).catch(() => {})
+    if (novas) await writeJson(loteFile(), lote)
     const items = await Promise.all(lote.map(async it => ({ ...it, miniatura: it.thumb ? await dataUrl(it.thumb, 'image/jpeg') : '', previa: it.arte?.previa ? await dataUrl(it.arte.previa, 'image/jpeg') : '' })))
     const poses = await Promise.all((await listFiles('poses', POSE_EXT)).map(async f => ({ nome: f, imagem: await dataUrl(path.join(dir('poses'), f), f.endsWith('.webp') ? 'image/webp' : /\.jpe?g$/i.test(f) ? 'image/jpeg' : 'image/png') })))
     return { items, poses, musicas: await listFiles('musicas', MUSIC_EXT), config: await readConfig(), pasta: root() }
@@ -244,7 +255,7 @@ function createBatchEditor({ dataDir, openAIFetch, readOpenAIKey, model = 'gpt-6
     for (const it of lote) {
       if (it.id === fromId || (ids?.length && !ids.includes(it.id))) continue
       const arte = { baixo: path.join(dir('artes'), `${it.id}-baixo.png`), cima: path.join(dir('artes'), `${it.id}-cima.png`), previa: path.join(dir('artes'), `${it.id}-previa.jpg`) }
-      await fs.copyFile(src.arte.baixo, arte.baixo); await fs.copyFile(src.arte.cima, arte.cima); await fs.rm(arte.previa, { force: true })
+      await fs.copyFile(src.arte.baixo, arte.baixo); await fs.copyFile(src.arte.cima, arte.cima); await fs.rm(arte.previa, { force: true }) // a prévia nova é montada em state()
       it.design = JSON.parse(JSON.stringify(src.design)); it.arte = { baixo: arte.baixo, cima: arte.cima }
       if (it.status === 'pronto') it.status = it.titulo ? 'textos' : 'novo'
       n++

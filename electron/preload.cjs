@@ -67,6 +67,7 @@ contextBridge.exposeInMainWorld('ariseDesktop', {
     settingsSave: (settings) => ipcRenderer.invoke('ai:settings:save', settings),
     status: () => ipcRenderer.invoke('ai:status'),
     importEnv: () => ipcRenderer.invoke('ai:import-env'),
+    drive: { status: () => ipcRenderer.invoke('drive:status'), sync: () => ipcRenderer.invoke('drive:sync'), open: () => ipcRenderer.invoke('drive:open') },
     keys: { status: () => ipcRenderer.invoke('keys:status'), save: (name, value) => ipcRenderer.invoke('keys:save', name, value), test: (name) => ipcRenderer.invoke('keys:test', name), remove: (name) => ipcRenderer.invoke('keys:remove', name), reveal: (name) => ipcRenderer.invoke('keys:reveal', name) },
     chat: (payload) => ipcRenderer.invoke('ai:chat', payload), onActivity: (callback) => { const listener = (_event, activity) => callback(activity); ipcRenderer.on('ai:activity', listener); return () => ipcRenderer.removeListener('ai:activity', listener) }, plan: (payload) => ipcRenderer.invoke('ai:plan', payload)
   },

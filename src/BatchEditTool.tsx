@@ -65,7 +65,12 @@ export default function BatchEditTool({ notify }: { notify: (m: string) => void 
     })
   }
 
-  const baixar = (ids: string[]) => void run('baixar', async () => { const r = await api.download(ids); if (r.salvo) notify(r.total && r.total > 1 ? `${r.total} vídeos salvos no zip.` : 'Vídeo salvo.') })
+  // v73k: o que ainda não foi renderizado (ou mudou depois) é renderizado antes de baixar
+  const baixar = (ids: string[]) => void run('baixar', async () => {
+    const falta = items.filter(x => ids.includes(x.id) && x.status !== 'pronto' && x.status !== 'enviado').map(x => x.id)
+    if (falta.length) { const feito = await api.render(falta); if (feito.falhas) notify(`${feito.falhas} vídeo(s) deram erro ao renderizar.`) }
+    const r = await api.download(ids); if (r.salvo) notify(r.total && r.total > 1 ? `${r.total} vídeos salvos no zip.` : 'Vídeo salvo.')
+  })
   const excluir = (ids: string[]) => {
     if (!ids.length) { notify('Marque os vídeos que quer excluir (quadradinho no canto do cartão).'); return }
     const ok = confirm(`Excluir ${ids.length} vídeo(s) daqui? Sai do lote e o vídeo editado é apagado. O vídeo original no seu computador continua onde está.`); window.ariseDesktop?.refocus?.()
@@ -110,7 +115,7 @@ export default function BatchEditTool({ notify }: { notify: (m: string) => void 
         <button className="secondary-btn" disabled={!!busy || !items.length} onClick={() => void run('render', async () => { const r = await api.render(alvo); notify(`${r.prontos} pronto(s)${r.falhas ? `, ${r.falhas} com erro` : ''}.`) })}>{busy === 'render' ? <Loader2 size={13} className="spin"/> : <Clapperboard size={13}/>} Renderizar</button>
         <span className="bm-redes">{REDES.map(([k, n]) => <label key={k}><input type="checkbox" checked={!!redes[k]} onChange={e => setRedes(r => ({ ...r, [k]: e.target.checked }))}/> {n}</label>)}</span>
         <button className="primary-btn" disabled={!!busy || !items.length} onClick={() => void enviar(alvo)}>{busy === 'enviar' ? <Loader2 size={13} className="spin"/> : <Send size={13}/>} Enviar</button>
-        <button className="secondary-btn" disabled={!!busy || !items.some(x => x.saida)} onClick={() => baixar(alvo)} title="1 vídeo = arquivo normal; vários = um .zip">{busy === 'baixar' ? <Loader2 size={13} className="spin"/> : <Download size={13}/>} Baixar{sel.length ? ` (${sel.length})` : ' todos'}</button>
+        <button className="secondary-btn" disabled={!!busy || !items.length} onClick={() => baixar(alvo)} title="Renderiza o que faltar e salva. 1 vídeo = arquivo normal; vários = um .zip">{busy === 'baixar' ? <Loader2 size={13} className="spin"/> : <Download size={13}/>} Baixar{sel.length ? ` (${sel.length})` : ' todos'}</button>
         <button className="secondary-btn danger-hover" disabled={!!busy || !items.length} onClick={() => excluir(sel)}><Trash2 size={13}/> Excluir marcados</button>
         {items.length > 0 && <button className="secondary-btn" onClick={() => setSel(s => s.length === items.length ? [] : items.map(x => x.id))}>{sel.length === items.length ? 'Desmarcar todos' : 'Marcar todos'}</button>}
       </div>
@@ -128,7 +133,7 @@ export default function BatchEditTool({ notify }: { notify: (m: string) => void 
             <strong title={v.titulo || v.tituloOriginal} onClick={() => setAberto(v.id)} className="bm-title">{v.titulo || v.tituloOriginal}</strong>
             <span>{v.hashtags || (v.titulo ? '' : 'sem textos novos ainda')}</span>
           </div>
-          <span className="bm-card-acts">{v.saida && <button title="Baixar este vídeo" onClick={() => baixar([v.id])}><Download size={14}/></button>}<button title="Excluir este vídeo" onClick={() => excluir([v.id])}><Trash2 size={14}/></button></span></div>
+          <span className="bm-card-acts"><button title="Baixar este vídeo" disabled={!!busy} onClick={() => baixar([v.id])}><Download size={14}/></button><button title="Excluir este vídeo" onClick={() => excluir([v.id])}><Trash2 size={14}/></button></span></div>
         </div>)}
       </div>
     </div>

@@ -5,6 +5,7 @@ const path = require('node:path')
 const crypto = require('node:crypto')
 const { spawn } = require('node:child_process')
 const fs = require('node:fs/promises')
+const { startAutoUpdate } = require('./auto-update.cjs')
 const { createOrchestrator } = require('./core-orchestrator.cjs')
 const { MemoryStore } = require('./memory-store.cjs')
 const { analyzeReferenceVideo } = require('./reference-video.cjs')
@@ -752,6 +753,17 @@ function registerAIHandlers() {
   }
   const keySpec = name => { const spec = KEY_SPECS[String(name)]; if (!spec) throw new Error('Chave desconhecida.'); return spec }
   const readKeyValue = async name => name === 'OPENAI_API_KEY' ? readOpenAIKey() : readExtraKey(name)
+  // v73i: Google Drive junto das chaves (não tem chave: só confere se o programa do Google está no PC)
+  const driveAtual = async () => socialPublisher().findDrive(await socialPublisher().readConfig().catch(() => ({})))
+  ipcMain.handle('drive:status', async () => ({ pasta: await driveAtual() }))
+  ipcMain.handle('drive:sync', async () => {
+    const drive = await driveAtual()
+    if (!drive) return { ok: false, pasta: '', message: 'Não achei o Google Drive. Instale o programa, entre na sua conta e clique de novo.' }
+    const destino = path.join(drive, 'ARISE CODE')
+    await fs.mkdir(destino, { recursive: true })
+    return { ok: true, pasta: drive, message: `Pronto. Os vídeos vão para ${destino}` }
+  })
+  ipcMain.handle('drive:open', async () => { const drive = await driveAtual(); if (drive) await shell.openPath(path.join(drive, 'ARISE CODE')) })
   ipcMain.handle('keys:status', async () => {
     const out = {}
     for (const name of Object.keys(KEY_SPECS)) { try { out[name] = Boolean(await readKeyValue(name)) } catch { out[name] = false } }
@@ -2477,6 +2489,7 @@ function createWindow() {
     if (url.startsWith('https://')) shell.openExternal(url)
     return { action: 'deny' }
   })
+  return win
 }
 
 app.whenReady().then(async () => {
@@ -2715,7 +2728,8 @@ app.whenReady().then(async () => {
   ipcMain.handle('library:open', (_event, filePath) => localLibrary.open(filePath))
   registerSessionHandlers()
   registerAIHandlers()
-  createWindow()
+  const janela = createWindow()
+  try { startAutoUpdate({ app, win: janela }) } catch (error) { console.error('[ARISE CODE] atualização:', error.message) } // v73j
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })

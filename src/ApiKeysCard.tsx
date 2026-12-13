@@ -1,7 +1,7 @@
 // v71c: quadro "Chaves de API" em Personalização > Preferências.
 // O usuário digita a chave, salva (fica criptografada no PC), testa e remove. A chave salva nunca volta para a tela.
 import { useCallback, useEffect, useState } from 'react'
-import { KeyRound, Save, PlugZap, Trash2, ExternalLink, Loader2, Eye, EyeOff } from 'lucide-react'
+import { KeyRound, Save, PlugZap, Trash2, ExternalLink, Loader2, Eye, EyeOff, RefreshCw, FolderOpen, HardDrive } from 'lucide-react'
 
 const KEYS = [
   { name: 'OPENAI_API_KEY', label: 'OpenAI', detail: 'Usada pela Miku, imagens e vozes da OpenAI. Começa com "sk-".', site: 'https://platform.openai.com/api-keys' },
@@ -47,6 +47,16 @@ export default function ApiKeysCard({ notify, onOpenAIChange }: { notify: (messa
   }
   const MASK = '••••••••••••••••••••••••'
 
+  // v73i: Google Drive (sem chave: o app usa a pasta do programa "Google Drive para computador")
+  const drive = window.ariseDesktop?.ai.drive
+  const [drivePath, setDrivePath] = useState('')
+  const [driveResult, setDriveResult] = useState<{ ok: boolean; message: string } | null>(null)
+  useEffect(() => { void drive?.status().then(s => setDrivePath(s.pasta)).catch(() => {}) }, [drive])
+  async function syncDrive() {
+    setBusy('drive')
+    try { const r = await drive!.sync(); setDrivePath(r.pasta); setDriveResult(r); notify(r.message) } catch (e) { notify(clean(e)) } finally { setBusy('') }
+  }
+
   if (!api) return null
   return <div className="settings-card">
     <h3><KeyRound size={14}/> Chaves de API</h3>
@@ -71,5 +81,16 @@ export default function ApiKeysCard({ notify, onOpenAIChange }: { notify: (messa
         <button className="secondary-btn danger-hover" onClick={() => void remove(k.name, k.label)} disabled={busy === k.name || !status[k.name]} title="Remover a chave deste computador"><Trash2 size={13}/></button>
       </div>
     </div>)}
+    {drive && <div className="setting-row api-key-row">
+      <div>
+        <strong><HardDrive size={12}/> Google Drive <em className={drivePath ? 'good' : 'pending'}>{drivePath ? '✓ sincronizado' : 'não encontrado'}</em></strong>
+        <span>Opcional: guarda os vídeos prontos no seu Drive. Instale o programa, entre na sua conta Google e clique em Sincronizar. <a href="https://www.google.com/intl/pt-BR/drive/download/" target="_blank" rel="noreferrer">Baixar o Google Drive <ExternalLink size={10}/></a></span>
+        {driveResult && <span className={driveResult.ok ? 'good' : 'pending'}>{driveResult.message}</span>}
+      </div>
+      <div className="api-key-actions">
+        <button className="primary-btn" onClick={() => void syncDrive()} disabled={busy === 'drive'}>{busy === 'drive' ? <Loader2 size={13} className="spin"/> : <RefreshCw size={13}/>} Sincronizar</button>
+        <button className="secondary-btn" onClick={() => void drive.open()} disabled={!drivePath} style={{ whiteSpace: 'nowrap' }} title="Abrir a pasta do ARISE CODE no Drive"><FolderOpen size={13}/> Abrir pasta</button>
+      </div>
+    </div>}
   </div>
 }
