@@ -21,3 +21,17 @@
   !define MUI_FINISHPAGE_RUN_FUNCTION "StartApp"
   !insertmacro MUI_PAGE_FINISH
 !macroend
+
+; v73l: na atualização não pergunta "para quem instalar": mantém o tipo de instalação que já existe
+!macro customInstallMode
+  !ifndef BUILD_UNINSTALLER
+    ${if} ${isUpdated}
+      ${if} $hasPerMachineInstallation == "1"
+      ${andIf} $hasPerUserInstallation != "1"
+        StrCpy $isForceMachineInstall "1"
+      ${else}
+        StrCpy $isForceCurrentInstall "1"
+      ${endif}
+    ${endif}
+  !endif
+!macroend

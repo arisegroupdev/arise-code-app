@@ -12,6 +12,10 @@ Programa para Windows que cria vídeos curtos animados com a assistente Miku.
 4. Escolha a pasta e conclua. Não precisa de senha de administrador.
 5. Abra pelo atalho **ARISE CODE** na área de trabalho.
 
+## Atualizações
+
+A partir da versão 0.9.56, o app procura versão nova quando abre e se atualiza sozinho: ele fecha, mostra a barra de instalação por alguns minutos e abre de novo. Não desligue o computador nessa hora. Quem tem a 0.9.55 precisa baixar e instalar a nova à mão, só dessa vez.
+
 ## Google Drive (opcional)
 
 Só é preciso se você quiser guardar os vídeos prontos no seu Drive. Sem ele, o app cria os vídeos normalmente no computador.
