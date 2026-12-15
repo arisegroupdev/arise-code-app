@@ -43,10 +43,10 @@ function createPlaceDesigner({ dataDir, openAIFetch, readOpenAIKey, fetchModel, 
     ok(place, 'Lugar'); ok(episode, 'Episódio')
     const d = String(descricao || '').trim().slice(0, 1200)
     if (d.length < 40) throw new Error('Descreva o lugar com detalhes: o que tem nele, cores e hora do dia.')
-    const prompt = `Flat 2D cartoon BACKGROUND for a vertical animated short, in the style of a children's TV cartoon: thick clean black outlines, simple shapes, flat bright colors with soft cel shading, no gradients noise, no photo realism, no 3D render look. The place: ${d}. EMPTY of people, characters and animals, no text, no logos. Eye-level straight view, horizon line at about 45% of the image height; the lower half is open flat ground/floor in the center (characters will stand there), with the place's objects arranged on the sides and in the back. Rich, appealing, full of details that belong to this place. Vertical 2:3 composition.`
+    const prompt = `Flat 2D cartoon BACKGROUND for a vertical animated short, in the style of a children's TV cartoon: thick clean black outlines, simple shapes, flat bright colors with soft cel shading, no gradients noise, no photo realism, no 3D render look. The place: ${d}. EMPTY of people, characters and animals, no text, no logos. Eye-level straight view, horizon line at about 45% of the image height; the lower half is open flat ground/floor (characters will stand there), with the place's objects arranged along the sides and in the back. Rich, appealing, full of details that belong to this place. WIDE HORIZONTAL 3:2 composition: the place stretches sideways, with different interesting details on the left, in the center and on the right (the camera will pan across it); keep the center-bottom open for the character.`
     const res = await openAIFetch('https://api.openai.com/v1/images/generations', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await chave()}` },
-      body: JSON.stringify({ model: IMAGE_MODEL, prompt, size: '1024x1536', quality: 'low', n: 1 }), signal: AbortSignal.timeout(240000)
+      body: JSON.stringify({ model: IMAGE_MODEL, prompt, size: '1536x1024', quality: 'low', n: 1 }), signal: AbortSignal.timeout(240000)
     }, { label: 'Fundo desenhado do cenário' })
     const data = await res.json().catch(() => ({}))
     if (!res.ok) throw new Error(data?.error?.message || `A geração de imagem respondeu ${res.status}.`)

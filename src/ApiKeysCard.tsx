@@ -5,6 +5,8 @@ import { KeyRound, Save, PlugZap, Trash2, ExternalLink, Loader2, Eye, EyeOff, Re
 
 const KEYS = [
   { name: 'OPENAI_API_KEY', label: 'OpenAI', detail: 'Usada pela Miku, imagens e vozes da OpenAI. Começa com "sk-".', site: 'https://platform.openai.com/api-keys' },
+  { name: 'GEMINI_API_KEY', label: 'Gemini (grátis)', detail: 'IA gratuita para testar no lugar da Luna. Ligue em Modelos da IA.', site: 'https://aistudio.google.com/apikey' },
+  { name: 'ZAI_API_KEY', label: 'GLM / Z.ai (grátis)', detail: 'Outra IA gratuita para testar. Ligue em Modelos da IA.', site: 'https://z.ai/manage-apikey/apikey-list' },
   { name: 'POLYPIZZA_API_KEY', label: 'Poly Pizza', detail: 'Busca de objetos 3D grátis (CODE).', site: 'https://poly.pizza/settings/api' },
   { name: 'YOUTUBE_API_KEY', label: 'YouTube', detail: 'Caçador de virais (FERRAMENTAS). Grátis: Google Cloud → YouTube Data API v3.', site: 'https://console.cloud.google.com/apis/library/youtube.googleapis.com' },
   { name: 'SKETCHFAB_API_TOKEN', label: 'Sketchfab', detail: 'Download de objetos 3D grátis (CODE).', site: 'https://sketchfab.com/settings/password' },

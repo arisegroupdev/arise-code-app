@@ -120,7 +120,7 @@ export function frameScene(scene: Scene, set: SetDef, aspect: number, seed = sce
   type G2 = { armL?: string; armR?: string; segura?: string; then?: G2[] };
   const a0 = front[0]?.a as G2 | undefined; // v73f: conta também os gestos que vêm depois ("then")
   const aberto = !!a0 && [a0, ...(a0.then ?? [])].some((g) => !!g.segura || [g.armL, g.armR].some((x) => x === "up" || x === "wave" || x === "point" || x === "cheer" || x === "head" || x === "shrug"));
-  const soloW = solo ? h2d * (cam.shot === "close" ? (aberto ? 1.06 : 0.86) : cam.shot === "medium" ? (aberto ? 1.3 : 1.15) : 1.75) : 0;
+  const soloW = solo ? h2d * (cam.shot === "close" ? (aberto ? 1.06 : 0.86) : cam.shot === "medium" ? (aberto ? 1.2 : 1.05) : 1.35) : 0; // v73p: boneco maior (era 1.3/1.15/1.75)
   if (solo) V = 0.3;
 
   // v6.6: no close de objeto, a câmera mira a altura do objeto (bandeja no chão, sino no alto)

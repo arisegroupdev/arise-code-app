@@ -261,6 +261,15 @@ function listaDoRoteiro(plano, scenes, shots, publicDir, err) {
   const ITENS = schema.ITENS_2D || [], ADES = schema.ADESIVO_RE || /^adesivo:[a-z0-9_-]{1,40}$/
   const fxIds = new Set(Object.keys((CATALOG && CATALOG.fx) || {}))
   const L = Array.isArray(plano.lista) ? plano.lista : null
+  // v73p: na aba 2D todo lugar precisa de FUNDO DESENHADO (place_background); peças 3D de caixinha deixam o vídeo pobre e igual em todos
+  const semFundo = [...new Set((scenes.scenes || []).map((s) => s.set))].filter((k) => !(scenes.places && scenes.places[k] && scenes.places[k].fundo))
+  // v73r: dois personagens com o mesmo visual (mesmo id do catálogo e mesmas trocas) = elenco repetido
+  const vistos = {}
+  for (const [nome, c] of Object.entries((scenes.cast) || {})) {
+    if (!c || typeof c !== 'object' || c.identico === true || /duplo|g[eê]meo|clone|s[oó]sia|espelho/i.test(nome)) continue // gêmeo/duplo/clone de propósito (ou "identico": true no cast)
+    const k = JSON.stringify([c.bola, c.troca || null, c.spec || null]); if (vistos[k]) err('cast', `"${vistos[k]}" e "${nome}" têm o MESMO visual. Cada personagem da história precisa ser diferente: troque o id do catálogo, a roupa, o cabelo, o chapéu e as cores, ou crie um novo com character_2d_create. (Só se a história pede gêmeos/duplo/clone: "identico": true no cast.)`); else vistos[k] = nome
+  }
+  if (semFundo.length) err('fundo', `o lugar "${semFundo.join('", "')}" não tem fundo desenhado. Use place_background { episode, place, descricao } para CADA lugar da história (fundo novo, horizontal, cheio de detalhes) em vez de peças 3D.`)
   const ajuda = 'Etapa LISTA DO ROTEIRO (aba 2D): para CADA tomada escreva em plano.lista o que a frase precisa mostrar e como: [{ "tomada": 1, "precisa": [{ "o": "chuva", "usa": "fx:chuva" }, { "o": "guarda-chuva", "usa": "segura:guarda_chuva" }, { "o": "ralo", "usa": "adesivo:ralo" }] }]. Objeto que não está na lista fixa = item_2d_create ANTES de montar.'
   if (!L) { err('lista', `falta a lista do roteiro. ${ajuda}`); return }
   const temAdesivo = (id) => !publicDir || fs.existsSync(path.join(publicDir, 'adesivos', `${id}.png`))
@@ -295,6 +304,11 @@ function listaDoRoteiro(plano, scenes, shots, publicDir, err) {
       } else if (!['fundo', 'rosto'].includes(tipo)) err(w, `"usa" deve começar com segura:, fx:, adesivo:, fundo, ator: ou rosto: (veio "${u}").`)
     }
   }
+  // v73o: a MESMA coisa em quase todas as tomadas = lista copiada, não lida frase por frase (ex.: "segura:moeda" em 12 de 12)
+  const lista = (scenes.scenes || []).map((s) => { const ent = L.find((x) => x && Number(x.tomada) === Number(s.shot)); return [...new Set(((ent && ent.precisa) || []).flatMap((p) => String((p && p.usa) || '').split(/\s*[;,+]\s*/)).filter((u) => /^(segura|fx|adesivo):/.test(u)))].sort().join(' + ') }).filter(Boolean)
+  const cont = {}; for (const k of lista) cont[k] = (cont[k] || 0) + 1
+  const [topo, vezes] = Object.entries(cont).sort((a, b) => b[1] - a[1])[0] || ['', 0]
+  if ((scenes.scenes || []).length >= 5 && vezes >= 4 && vezes > (scenes.scenes || []).length * 0.6) err('lista', `"${topo}" aparece em ${vezes} de ${(scenes.scenes || []).length} tomadas: a lista parece copiada. Leia cada frase e liste SÓ o que ela cita (o objeto, o efeito, o lugar). Frase que não cita objeto nenhum usa só ator:/rosto:/fundo, sem repetir o mesmo objeto na mão.`)
 }
 
 function checkEpisode(epDir) {

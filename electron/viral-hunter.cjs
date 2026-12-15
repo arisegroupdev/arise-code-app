@@ -126,17 +126,22 @@ function createViralHunter({ fetchImpl, getYouTubeKey, openAIFetch, readOpenAIKe
     if (!key) throw new Error('Falta a chave da OpenAI (Configurações → Chaves de API).')
     const alvo = destino === 'curtas' ? 'um CURTA em imagens (uma frase por linha, cada linha vira uma imagem; 12 a 22 linhas)' : destino === 'serie' ? 'o 1º episódio de uma SÉRIE animada (com gancho para o próximo episódio)' : 'um short animado vertical contado por UM NARRADOR só (tudo em 3ª pessoa, sem falas de personagens; 30 a 60 segundos)'
     const rules = [
-      'Você é roteirista de shorts virais. Recebe os dados de um short que viralizou e escreve uma história NOVA em português do Brasil.',
+      'Você é roteirista de shorts virais. Recebe os dados de um short que viralizou e escreve uma história NOVA em português do Brasil. TUDO o que você escrever (título, descrição, hashtags, roteiro) é em português do Brasil, mesmo que os dados do original venham em outro idioma.',
       'Pegue SÓ o raciocínio: o tipo de gancho dos primeiros 2 segundos, o ritmo, a virada e o tipo de final. NUNCA copie personagens, nomes, falas, frases ou a mesma situação. Outros personagens (originais), outro lugar, outro conflito.',
       `O roteiro é para ${alvo}.`,
       // v72t (pedido do usuário): roteiro em LOOP — a última frase se encaixa na primeira, para o vídeo recomeçar sem emenda
       ...(destino === 'serie' ? [] : ['ROTEIRO EM LOOP (obrigatório): a ÚLTIMA frase termina incompleta e se completa com a PRIMEIRA, para quem assiste não perceber onde o vídeo recomeça. Ex.: 1ª frase: "morangos não deveriam ser comidos à noite..."; última frase: "e é por isso que" → ao recomeçar, lê-se "e é por isso que morangos não deveriam ser comidos à noite". A 1ª frase precisa funcionar sozinha como gancho E como continuação da última; a última NÃO tem ponto final. Não escreva conclusão, moral ou "inscreva-se" depois dela.']),
       'Responda neste formato, sem nada antes:',
-      'TÍTULO: <título para o YouTube MODELADO no título original: mesma forma, tamanho e tipo de gancho (pergunta, número, emoji...), mas com o sentido do NOSSO roteiro>',
-      'DESCRIÇÃO: <descrição curta para o YouTube (2 a 3 linhas) MODELADA na descrição original: mesmo jeito de escrever, com o sentido do nosso roteiro; sem links e sem @>',
+      'TÍTULO: <título para o YouTube SEMPRE em português do Brasil (mesmo que o original esteja em espanhol, inglês ou outro idioma: NUNCA devolva o título em outro idioma nem copie o original), MODELADO só na forma do original: tamanho e tipo de gancho (pergunta, número, emoji...), mas com o sentido do NOSSO roteiro>',
+      'DESCRIÇÃO: <descrição curta para o YouTube (2 a 3 linhas, em português do Brasil) MODELADA na descrição original: mesmo jeito de escrever, com o sentido do nosso roteiro; sem links e sem @>',
       'HASHTAGS: <5 a 8 hashtags em português, no estilo das tags originais, ex.: #curiosidades #shorts>',
       'POR QUE O ORIGINAL VIRALIZOU: <2 a 3 linhas>',
       'O QUE MUDEI: <1 a 2 linhas>',
+      // v73s (ideia do usuário): a ficha da história viaja junto com o roteiro
+      ...(destino === 'curtas' ? [] : [
+        'PERSONAGENS: <uma linha por personagem, no formato "- Nome — papel na história — aparência (idade, cabelo, roupa, chapéu ou acessório, cores)">. O número de linhas = quantos personagens a história tem (ex.: 3 amigos = 3 linhas, cada um com aparência DIFERENTE dos outros). No máximo 4 personagens; só quem aparece no roteiro.',
+        'LUGARES: <uma linha por lugar, no formato "- Nome — descrição com pelo menos 6 detalhes (objetos, cores, hora do dia)">; de 3 a 5 lugares diferentes, na ordem em que aparecem.'
+      ]),
       'ROTEIRO:',
       (destino === 'serie' ? '<o roteiro, uma frase por linha; falas com o nome do personagem antes>' : '<o roteiro, uma frase por linha, TUDO narração do narrador (sem nome de personagem antes, sem diálogo)>')
     ].join('\n')

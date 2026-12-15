@@ -72,15 +72,16 @@ const MARGEM = 1.14; // o projetor enxerga 14% a mais que a câmera: a câmera a
 const Diorama: React.FC<{ tex: THREE.Texture; keys: CamKeys; zoom: number; shift: number; sobe: number; chao: number; aspect: number }> = ({ tex, keys, zoom, shift, sobe, chao, aspect }) => {
   const u = React.useMemo(() => {
     const fov = keys.fov ?? 55;
-    const fovP = (2 * Math.atan(Math.tan((fov * Math.PI) / 360) * MARGEM) * 180) / Math.PI;
+    const img = tex.image as { width?: number; height?: number } | undefined;
+    const ia = img?.width && img?.height ? img.width / img.height : 2 / 3;
+    const M = ia > 1.2 ? 1.3 : MARGEM; // v73p: fundo horizontal = a câmera tem mais liberdade para andar
+    const fovP = (2 * Math.atan(Math.tan((fov * Math.PI) / 360) * M) * 180) / Math.PI;
     const pc = new THREE.PerspectiveCamera(fovP, aspect, 0.1, 400);
     pc.position.set(...keys.from); pc.lookAt(new THREE.Vector3(...keys.lookFrom)); if (keys.roll) pc.rotateZ(keys.roll);
     pc.updateMatrixWorld(); pc.updateProjectionMatrix();
     const proj = new THREE.Matrix4().multiplyMatrices(pc.projectionMatrix, pc.matrixWorldInverse);
     // imagem cobrindo o quadro do projetor (h = 1, largura = aspect); zoom > 1 = recorte mais fechado
-    const img = tex.image as { width?: number; height?: number } | undefined;
-    const ia = img?.width && img?.height ? img.width / img.height : 2 / 3;
-    const z = Math.max(1, zoom / MARGEM);
+    const z = Math.max(1, (ia > 1.2 ? zoom * 0.8 : zoom) / M);
     let ph = z, pw = ph * ia; if (pw < aspect * z) { pw = aspect * z; ph = pw / ia; }
     const sx = aspect / pw, sy = 1 / ph;
     return { proj: { value: proj }, map: { value: tex }, fit: { value: new THREE.Vector3(sx, sy, shift * (1 - sx) / 2) }, up: { value: sobe * (1 - sy) / 2 } };

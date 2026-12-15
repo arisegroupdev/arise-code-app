@@ -310,7 +310,7 @@ export default function App() {
   const [theme, setTheme] = useState('Escuro')
   const [language, setLanguage] = useState('Português')
   const [personalizationTab, setPersonalizationTab] = useState(() => { try { const v = localStorage.getItem('arise-settings-section') || ''; return SETTINGS_GROUPS.some(g => g.items.some(x => x.id === v)) ? v : 'Geral' } catch { return 'Geral' } })
-  const [aiSettings, setAiSettings] = useState({ chat: { model: 'gpt-6-luna', reasoning: 'low' }, code: { model: 'gpt-6-luna', reasoning: 'medium' }, criacao: { direta: true, limite: 0.6 } as { direta: boolean; limite: number; mostrarCusto?: boolean } })
+  const [aiSettings, setAiSettings] = useState({ chat: { model: 'gpt-6-luna', reasoning: 'low' }, code: { model: 'gpt-6-luna', reasoning: 'medium' }, criacao: { direta: true, limite: 0.6 } as { direta: boolean; limite: number; mostrarCusto?: boolean }, gratis: '' })
   const [aiSettingsBusy, setAiSettingsBusy] = useState(false)
   const [aiConfigured, setAiConfigured] = useState(false)
   const [aiBusy, setAiBusy] = useState(false)
@@ -605,14 +605,23 @@ export default function App() {
   }
   useEffect(() => {
     window.ariseDesktop?.ai.status().then(status => setAiConfigured(status.configured)).catch(() => setAiConfigured(false))
-    window.ariseDesktop?.ai.settingsGet().then(settings => setAiSettings({ criacao: { direta: true, limite: 0.6 }, ...settings })).catch(() => {})
+    window.ariseDesktop?.ai.settingsGet().then(settings => setAiSettings({ gratis: '', criacao: { direta: true, limite: 0.6 }, ...settings })).catch(() => {})
   }, [])
   async function saveAISettings() {
     if (!window.ariseDesktop?.ai || aiSettingsBusy) return
     setAiSettingsBusy(true)
-    try { const saved = await window.ariseDesktop.ai.settingsSave(aiSettings); setAiSettings({ criacao: { direta: true, limite: 0.6 }, ...saved }); notify('Configurações salvas.') }
+    try { const saved = await window.ariseDesktop.ai.settingsSave(aiSettings); setAiSettings({ gratis: '', criacao: { direta: true, limite: 0.6 }, ...saved }); notify('Configurações salvas.') }
     catch (error) { notify(`Não foi possível salvar os modelos: ${(error as Error).message}`) }
     finally { setAiSettingsBusy(false) }
+  }
+  // v73n: escolher a IA direto no topo (salva na hora e vale para todas as abas)
+  async function chooseBrain(gratis: string) {
+    if (!window.ariseDesktop?.ai) return
+    try {
+      const saved = await window.ariseDesktop.ai.settingsSave({ ...(await window.ariseDesktop.ai.settingsGet()), gratis } as typeof aiSettings)
+      setAiSettings(old => ({ ...old, gratis }))
+      notify(gratis ? 'IA gratuita ligada. Imagens e vozes da OpenAI continuam pagas.' : 'Voltou para a Luna.')
+    } catch (error) { notify(`Não foi possível trocar a IA: ${(error as Error).message}`) }
   }
   useEffect(() => {
     function handleGlobalKeys(event: KeyboardEvent) {
@@ -1142,7 +1151,7 @@ ${text}` : text
       setSelectedCodeTool(destino === 'code' ? null : destino)
       setWorkMode('code'); setPage('chat'); setWorkspaceTab('Code'); setActiveProject(item.id)
       if (destino === 'curtas') setCurtasMessages([]); else if (destino === 'serie') setSerieMessages([]); else setCodeMessages([])
-      pendingAutoSend.current = { projectId: item.id, text: `Roteiro criado pelo Caçador de virais (história ORIGINAL, só inspirada no raciocínio de um short viral). Faça o vídeo com ele seguindo o processo normal: primeiro me pergunte qual voz usar e crie a voz, depois o visual e o render.\n\n${texto}` }
+      pendingAutoSend.current = { projectId: item.id, text: `Roteiro criado pelo Caçador de virais (história ORIGINAL, só inspirada no raciocínio de um short viral). Faça o vídeo com ele seguindo o processo normal: primeiro me pergunte qual voz usar e crie a voz, depois o visual e o render.${/^PERSONAGENS:/m.test(texto) ? ' A ficha PERSONAGENS e LUGARES abaixo manda: monte o elenco com exatamente esses personagens (cada um diferente dos outros; crie os que não existirem no catálogo) e um fundo novo para cada lugar.' : ''}\n\n${texto}` }
     } catch (error) { notify(`Não consegui criar o projeto: ${(error as Error).message}`) }
   }
   useEffect(() => {
@@ -1431,6 +1440,9 @@ ${text}` : text
           <button className={page === 'ferramentas' ? 'mode-active' : ''} onClick={() => setPage('ferramentas')}><Wrench size={14}/> FERRAMENTAS</button>
         </div>
         <div className="topbar-right">
+          <select className="topbar-visualize-btn" style={{ colorScheme: 'dark', width: 138, padding: '0 6px' }} value={aiSettings.gratis || ''} disabled={codeBusy || aiBusy} onChange={e => void chooseBrain(e.target.value)} title={codeBusy || aiBusy ? 'Espere a Miku terminar para trocar a IA' : 'Qual IA pensa pela Miku (vale para todas as abas)'}>
+            <option value="">IA: Luna</option><option value="gemini-3.5-flash-lite">IA: Gemini Lite</option><option value="gemini-3.8-flash">IA: Gemini Flash</option><option value="glm-4.7-flash">IA: GLM</option>
+          </select>
           {page === 'chat' && <div className="conversation-export-anchor">
             <button type="button" className="conversation-export-btn" onClick={() => setExportMenuOpen(value => !value)} aria-expanded={exportMenuOpen} title="Exportar conversa"><Download size={14}/> Exportar conversa</button>
             {exportMenuOpen && <div className="conversation-export-menu"><button type="button" onClick={() => void exportConversation('txt')}><FileText size={15}/> Exportar como TXT</button><button type="button" onClick={() => void exportConversation('pdf')}><File size={15}/> Exportar como PDF</button></div>}
@@ -1707,6 +1719,12 @@ ${text}` : text
             </div>
           </>}
           {personalizationTab === 'Modelos da IA' && <div className="settings-card">
+            {/* v73m: IA gratuita (teste) no lugar da Luna */}
+            <h3>IA gratuita (teste)</h3><p>Troca o cérebro da Miku por uma IA sem custo. Antes, cole a chave em Chaves de API. Imagens e vozes da OpenAI continuam pagas.</p>
+            <SettingRow label="Quem pensa no lugar da Miku" detail="As gratuitas têm limite de pedidos: ela pode esperar entre um passo e outro, ou parar no meio.">
+              <select value={aiSettings.gratis || ''} onChange={e => setAiSettings(old => ({ ...old, gratis: e.target.value }))}><option value="">Luna (OpenAI, paga)</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (grátis)</option><option value="gemini-3.8-flash">Gemini 3.8 Flash (grátis, menos pedidos)</option><option value="glm-4.7-flash">GLM-4.7 Flash (grátis)</option></select>
+            </SettingRow>
+            <div className="ai-key-actions"><button className="primary-btn" onClick={saveAISettings} disabled={aiSettingsBusy}>{aiSettingsBusy ? 'Salvando...' : 'Salvar escolha'}</button></div>
             {/* v72o: criação direta + limite de gasto por criação */}
             <h3>Criação direta</h3><p>A Miku recebe o roteiro e faz o vídeo inteiro sozinha, sem pedir aprovação. Se aparecer um problema, ela resolve e guarda a solução para os próximos vídeos.</p>
             <SettingRow label="Criar sem pedir aprovação" detail="Ligado: as decisões (elenco, voz, cenários, fotos) já contam como aprovadas. Desligado: ela pergunta antes, como era.">
