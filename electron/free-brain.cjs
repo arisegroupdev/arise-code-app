@@ -102,10 +102,11 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 
 /** Faz o pedido à IA gratuita e devolve uma resposta igual à da OpenAI. Espera quando bate o limite por minuto. */
 async function freeBrainFetch({ init, model, key, fetchImpl, sleep = ms => new Promise(r => setTimeout(r, ms)), attempts = 6 }) {
-  const brain = FREE_BRAINS[model]
+  let brain = FREE_BRAINS[model]
   const fail = (message, status) => json({ error: { message } }, status)
   if (!key) return fail(`Falta a chave do ${brain.label}. Cole em Configurações > Chaves de API (ou volte para a Luna em Modelos da IA).`, 401)
-  const body = JSON.stringify(toChatRequest(JSON.parse(init.body), model))
+  const original = JSON.parse(init.body)
+  let body = JSON.stringify(toChatRequest(original, model))
   for (let attempt = 1; ; attempt++) {
     const response = await fetchImpl(brain.url, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` }, body, signal: init.signal })
     const raw = await response.text()
@@ -116,6 +117,11 @@ async function freeBrainFetch({ init, model, key, fetchImpl, sleep = ms => new P
     const detail = String(data?.error?.message || raw || '').slice(0, 600)
     const daily = /per ?day|PerDay|daily/i.test(raw)
     if ([429, 500, 502, 503].includes(response.status) && !daily && attempt < attempts && !init.signal?.aborted) {
+      // v73u: Google sobrecarregado (503) por 3 tentativas seguidas → tenta o outro Gemini (os dois raramente caem juntos)
+      if (response.status === 503 && attempt === 3 && brain.google) {
+        const outro = Object.keys(FREE_BRAINS).find(m => FREE_BRAINS[m].google && m !== model)
+        if (outro) { model = outro; brain = FREE_BRAINS[outro]; body = JSON.stringify(toChatRequest(original, outro)) }
+      }
       const asked = Number(response.headers?.get?.('retry-after')) || Number(raw.match(/"retryDelay"\s*:\s*"(\d+)/)?.[1]) || 0
       await sleep(Math.min(65, asked ? asked + 1 : 10 * attempt) * 1000)
       continue
