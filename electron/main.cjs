@@ -1644,6 +1644,24 @@ ${skillResourceManifest || '(Nenhum recurso auxiliar; somente SKILL.md.)'}` : ''
         return { skillId: sid, path: resource.path, content: resource.content, note: 'Referência de apoio (somente leitura).' }
       }
       const recordGate = (value) => { try { const txt = typeof value === 'string' ? value : JSON.stringify(value); if (txt && txt.includes('[plano] BLOQUEADO')) { const n = videoLessons().recordGateErrors(txt.replace(/\\n/g, '\n'), projectName); if (n) emitActivity('verifying', `${n} lição(ões) registradas a partir do bloqueio do plano.`) } } catch {} }
+      // v73w: na aba 2D o episódio PRECISA ser 2D (characterStyle "bola" + fundos desenhados). Uma IA fraca (Gemini Lite) montou o vídeo do anúncio com bonecos e cenários 3D.
+      if (is2DMode && name === 'write_video_file' && /(^|\/)scenes\.json$/.test(String(args.path || ''))) {
+        let j = null; try { j = JSON.parse(String(args.content || '')) } catch {}
+        if (j && typeof j === 'object' && j.characterStyle !== 'bola') throw new Error('RECUSADO (aba 2D): este episódio saiu no estilo 3D. Na aba 2D o scenes.json TEM que ter "characterStyle": "bola", "voiceMode": "narration", cast com { "bola": "<id do catálogo>" } (chame get_scene_catalog e use bola2d.personagens) e, em cada lugar, um fundo desenhado criado com place_background (places.<lugar> = { "base": "field", "fundo": "...", "pieces": [] }). NÃO use os campos 3D (hat, coat, collar, hairStyle) nem sets 3D (cabin, office, town, room, street). Refaça o scenes.json assim.')
+      }
+      // v73y: o app confere o episódio JÁ GRAVADO antes de seguir (fotos, som, render): se estiver errado (3D ou voz em inglês), recusa e diz como a Miku conserta sozinha
+      if (is2DMode && ['generate_video_stills', 'generate_video_sound', 'start_video_render', 'advance_video_pipeline', 'approve_video_stills'].includes(name) && /^[A-Za-z0-9_-]{1,45}$/.test(String(args.episode || ''))) {
+        const dirEp = path.join(projectsRoot(), String(projectId), 'video-production', 'animated-shorts', 'episodes', String(args.episode))
+        const lerJson = async f => { try { return JSON.parse(await require('node:fs').promises.readFile(path.join(dirEp, f), 'utf8')) } catch { return null } }
+        const sc = await lerJson('scenes.json')
+        if (sc && sc.characterStyle !== 'bola') throw new Error('RECUSADO (aba 2D): o episódio ' + args.episode + ' está no estilo 3D (sem "characterStyle": "bola", com cenários de peças 3D). CONSERTE AGORA, sem perguntar ao usuário: leia o scenes.json atual, chame get_scene_catalog (bola2d.personagens), refaça o scenes.json com "characterStyle": "bola", "voiceMode": "narration", cast { "bola": "<id>" } (um personagem diferente por pessoa da história, criando com character_2d_create se faltar), um fundo desenhado por lugar com place_background (places.<lugar> = { base: "field", fundo, pieces: [] }) e a lista do roteiro no plano.json (plano.lista). Depois gere a voz clonada e siga.')
+        if (['start_video_render', 'advance_video_pipeline', 'generate_video_sound'].includes(name)) {
+          const tm = await lerJson('timing.json')
+          if (tm && JSON.stringify(tm).match(/"voice"\s*:\s*"[ab][fm]_[a-z]+"/)) throw new Error('RECUSADO (aba 2D): a narração deste episódio foi gerada com voz do Kokoro, que é em INGLÊS (o vídeo sairia com sotaque e som de inglês). CONSERTE AGORA: chame voice_clone_list, escolha uma voz clonada e gere de novo com generate_cloned_video_voice. Se não houver voz guardada, pare e peça ao usuário para criar uma em FERRAMENTAS > Vozes.')
+        }
+      }
+      // v73x: as vozes Kokoro (am_/bm_/af_/bf_) são em INGLÊS: lendo português saem com sotaque e som de inglês. Na aba 2D só voz clonada.
+      if (is2DMode && name === 'generate_video_voice') throw new Error('RECUSADO (aba 2D): a voz do Kokoro é em inglês e estraga o português (o vídeo sai com narração em inglês). Use voz CLONADA: chame voice_clone_list, escolha uma voz e gere com generate_cloned_video_voice. Se não houver nenhuma voz guardada, pare e peça ao usuário para criar uma em FERRAMENTAS > Vozes (gravar ou enviar um áudio dele) antes de continuar.')
       let audiovisualToolResult
       try {
         audiovisualToolResult = await handleAudiovisualTool(name, args, {
