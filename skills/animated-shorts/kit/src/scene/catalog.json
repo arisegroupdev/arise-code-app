@@ -166,7 +166,7 @@
     "chuva": "Aba 2D: chuva DESENHADA caindo (strength 0.5-2).",
     "lama": "Aba 2D: LAMA marrom DESENHADA subindo até os joelhos (strength 1-2 = mais alto); para frases com lama/barro/atolado.",
     "vento": "Aba 2D: VENTO desenhado (riscos e folhas voando de lado; strength 0.5-2).",
-    "adesivo": "Aba 2D: DESENHO NOVO de um objeto que não existe na lista (crie com item_2d_create). { \"type\": \"adesivo\", \"id\": \"<id>\", \"place\": \"left|center|right\", \"strength\": tamanho 0.5-2 } = objeto no chão da cena; para segurar na mão use \"segura\": \"adesivo:<id>\".",
+    "adesivo": "Aba 2D: DESENHO NOVO de um objeto que não existe na lista (crie com item_2d_create). { \"type\": \"adesivo\", \"id\": \"<id>\", \"place\": \"left|center|right\", \"strength\": tamanho 0.5-2, \"move\"?: \"cai|voa|pula|treme\" (o mundo reage: o objeto despenca, sai voando, pula ou treme na hora \"at\") } = objeto no chão da cena; para segurar na mão use \"segura\": \"adesivo:<id>\".",
     "brotos": "Aba 2D: fileira de BROTOS desenhados nascendo do chão na frente do boneco (plantas que nascem/crescem).",
     "agua": "Aba 2D: água DESENHADA subindo do chão até alagar (strength 1-2,5 = altura); use em alagamento/piscina/enchente.",
     "respingo": "Aba 2D: respingo de gotas no instante at.",

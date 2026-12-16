@@ -176,8 +176,14 @@ export const SceneShotView: React.FC<{ scene: Scene; cast: Record<string, CastSp
   const focusPoint: [number, number, number] | undefined = (scene.focus ?? "actors") === "actors" && lead >= 0 && leadSpec
     ? [F.actors[lead].pos[0], F.actors[lead].pos[1] + headOf(leadSpec.height ?? 1, scene.actors![lead].who) * ((scene.actors![lead].action === "sit" || scene.actors![lead].sit) ? 0.5 : (scene.actors![lead].action === "crouch" ? 0.6 : 0.85)), F.actors[lead].pos[2]]
     : scene.focus === "animals" || (!(scene.actors || []).length && F.animals[0]?.[0]) ? (F.animals[0]?.[0] ? [F.animals[0][0].pos[0], F.animals[0][0].pos[1] + animalHeight(scene.animals![0].type, scene.animals![0].scale) * 0.6, F.animals[0][0].pos[2]] : undefined) : undefined;
+  // v74: "soco" de câmera quando a cara muda para uma emoção forte (ou clarão/explosão) e no 1º instante do vídeo (gancho)
+  const forte = (c: { eyes?: string; mouth?: string; emotion?: string }) => ["wide", "angry", "happy"].includes(c.eyes ?? "") || ["o", "grin", "teeth"].includes(c.mouth ?? "") || !!c.emotion;
+  const socos = style !== "bola" ? [] : [...(scene.actors || []).flatMap((a) => (a.then ?? []).filter(forte).map((c) => c.at - offset)), ...fx.filter((f) => f.type === "flash" || f.type === "explosion").map((f) => f.at ?? 0.3)];
+  const soco = socos.reduce((m, at) => { const d = tNow - at; return d < 0 || d > 0.55 ? m : Math.max(m, d < 0.1 ? d / 0.1 : 1 - (d - 0.1) / 0.45); }, 0);
+  const gancho = style === "bola" && scene.shot === 1 && offset === 0 && tNow < 0.55 ? 1 - tNow / 0.55 : 0;
+  const zoomForte = 1 + 0.08 * soco + 0.12 * gancho * gancho;
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={zoomForte > 1.001 ? { transform: `scale(${zoomForte.toFixed(4)})`, transformOrigin: "50% 46%" } : undefined}>
       <Stage look={{ ...look, env: look.env ?? (time === "night" ? "hdri/night.hdr" : set.interior ? "hdri/interior.hdr" : time === "sunset" || time === "golden" ? "hdri/sunset.hdr" : "hdri/day.hdr"), envIntensity: look.envIntensity ?? (time === "night" ? 0.25 : 0.4), exposure: (look.exposure ?? 1) * 1.1, aperture: (look.aperture ?? 0.35) * (scene.camera.shot === "close" ? 1.25 : scene.camera.shot === "establishing" ? 0.3 : 1) }} cam={cam} dur={dur} focus={F.focus} focusPoint={focusPoint}>
         {fundo ? <Backdrop url={fundo} zoom={scene.camera.shot === "close" ? 2.1 : scene.camera.shot === "medium" ? 1.5 : 1.14} shift={scene.camera.angle === "left" ? -0.85 : scene.camera.angle === "right" ? 0.85 : [0, 0.6, -0.6][(seed ?? scene.shot) % 3]} sobe={scene.camera.shot === "medium" ? -0.5 : scene.camera.shot === "close" ? 0.25 : 0} cam={cam} chao={F.actors.length ? Math.min(...F.actors.map((p) => p.pos[1])) : 0} /> : <set.Component time={time} />}
         {fundo ? null : outdoor && time !== "night" && !look.skyPhoto ? <Clouds seed={scene.shot % 3 + 1} tint={time === "sunset" ? "#ffe0d0" : time === "golden" ? "#fff2e0" : "#ffffff"} /> : null}
@@ -197,6 +203,15 @@ export const SceneShotView: React.FC<{ scene: Scene; cast: Record<string, CastSp
           const troca = Math.min(1, Math.max(0, (tShot - (feitas.length ? feitas[feitas.length - 1].at : 0)) / 0.38));
           const gesto = (): Partial<BolaPose> => { const q = bolaPose(antes, 0); return { antesL: q.armL ?? "down", antesR: q.armR ?? "down", troca, beat }; };
           const p = F.actors[i];
+          // v74: ninguém parado — quem mudou antecipa; os outros reagem em cadeia (0,12 s depois) e olham para quem mudou
+          const mudou = feitas.length ? tShot - feitas[feitas.length - 1].at : undefined;
+          let reage: number | undefined, olha: number | undefined;
+          if (bola) (scene.actors || []).forEach((o, j) => {
+            if (j === i || (mudou !== undefined && mudou < 0.6)) return;
+            for (const c of o.then ?? []) { const d = tShot - c.at - 0.12 - 0.08 * i; if (d >= 0 && d < 1.2 && (reage === undefined || d < reage)) { reage = d; const q = F.actors[j].pos; olha = (q[0] - p.pos[0]) * F.right[0] + (q[2] - p.pos[2]) * F.right[2] >= 0 ? 1 : -1; } }
+          });
+          // v74: pose segurada há mais de 1,6 s ganha um balanço de tempos em tempos
+          if (bola && reage === undefined && (mudou ?? tShot) > 1.6) reage = (tShot + i * 0.7) % 1.9;
           const walking = offset === 0 && (a.action === "walk_left" || a.action === "walk_right");
           const head: [number, number, number] = [p.pos[0], p.pos[1] + headOf(spec.height ?? 1, a.who), p.pos[2]];
           // boca: no modo narração mexe quem tem action "talk" enquanto há voz; nos modos com personagens só quem fala
@@ -214,7 +229,7 @@ export const SceneShotView: React.FC<{ scene: Scene; cast: Record<string, CastSp
           return (
             <React.Fragment key={i}>
               {bola ? (
-                <Bola2D spec={bolaSpecOf(spec)} pose={{ ...bolaPose(a, talkNow ? (mouthOpen ?? 0.6) : 0), ...gesto() }} pos={p.pos} flip={a.flip} seed={i * 3 + 1} light={0.2}
+                <Bola2D spec={bolaSpecOf(spec)} pose={{ ...bolaPose(a, talkNow ? (mouthOpen ?? 0.6) : 0), ...gesto(), mudou, reage, ...(a.look === undefined && olha !== undefined ? { look: olha } : {}) }} pos={p.pos} flip={a.flip} seed={i * 3 + 1} light={0.2}
                   path={walking ? { from: F.walkFrom(i), to: p.pos, start: 0, end: walkEnd } : undefined} />
               ) : human && (spec as unknown as { canon?: HumanSpec }).canon ? (
                 <HumanActor spec={(spec as unknown as { canon: HumanSpec }).canon} a={a} pos={p.pos} yaw={p.yaw} turn={autoTurn} facePoint={facePoint} talk={talkNow ? (mouthOpen ?? 0.6) : 0}
@@ -278,10 +293,10 @@ export const SceneEpisode: React.FC<{ data: SceneData; captions?: boolean; music
         return beats.map((b) => {
           const start = s.from + b.from, prevScene = si > 0 ? byShot.get(spans[si - 1].id) : undefined;
           // entrada: troca de lugar ou começo do vídeo (< 8 s) = dissolve; mesmo lugar = chicote
-          const inT: TransIn = si === 0 && b.beat === 0 ? "none" : b.beat > 0 ? "whip" : start < 8 * fps || prevScene?.set !== scene.set ? "dissolve" : "whip";
+          const inT: TransIn = si === 0 && b.beat === 0 ? "none" : b.beat > 0 ? "whip" : data.scenes.characterStyle !== "bola" /* v74: aba 2D sem fusão (dois bonecos sobrepostos) */ && (start < 8 * fps || prevScene?.set !== scene.set) ? "dissolve" : "whip";
           const nextScene = spans[si + 1] ? byShot.get(spans[si + 1].id) : undefined;
           const nextStart = spans[si + 1]?.from ?? 0;
-          const nextDissolve = b.beat === beats.length - 1 && !!nextScene && (nextStart < 8 * fps || nextScene.set !== scene.set);
+          const nextDissolve = b.beat === beats.length - 1 && !!nextScene && data.scenes.characterStyle !== "bola" && (nextStart < 8 * fps || nextScene.set !== scene.set);
           const outWhip = b.beat < beats.length - 1 || (!!nextScene && !nextDissolve);
           // no dissolve a tomada anterior continua por baixo enquanto a nova aparece
           const extra = nextDissolve ? DISSOLVE : 0;

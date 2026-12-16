@@ -27,6 +27,8 @@ function run(cmd, args, { onLine = () => {}, env, cwd } = {}) {
   })
 }
 
+const { cortarSobras } = require('./voz-sobras.cjs')
+
 function createVoiceClone({ toolsDir, voicesDir, scriptFile }) {
   const python = path.join(toolsDir, 'venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python')
   const installed = () => fs.stat(python).then(s => s.isFile()).catch(() => false)
@@ -157,7 +159,13 @@ function createVoiceClone({ toolsDir, voicesDir, scriptFile }) {
         progress(shots.length, shots.length)
         legenda = await run(process.env.npm_node_execpath || 'node', [alinhador, episode, 'whisper'], { cwd: engineDir }).then(() => 'exata (Whisper)', () => 'estimada')
       }
-      return { voz: padrao, vozes: mapa, total: +t.toFixed(1), tomadas: timing.length, legenda, note: 'voice.wav e timing.json prontos (legenda ' + legenda + '). Para legenda exata, rode align_video_voice com method "whisper". Siga para o som e o render.' }
+      // v74d: corta os ruídos que a voz clonada inventa depois das frases (precisa dos tempos exatos)
+      let total = t
+      if (legenda === 'exata (Whisper)') {
+        const r = await cortarSobras(path.join(pub, 'voice.wav'), path.join(engineDir, 'episodes', episode, 'timing.json')).catch(() => null)
+        if (r?.total) total = r.total
+      }
+      return { voz: padrao, vozes: mapa, total: +total.toFixed(1), tomadas: timing.length, legenda, note: 'voice.wav e timing.json prontos (legenda ' + legenda + '). Para legenda exata, rode align_video_voice com method "whisper". Siga para o som e o render.' }
     })
   }
   async function duration(f) {

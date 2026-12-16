@@ -112,6 +112,7 @@ export function frameScene(scene: Scene, set: SetDef, aspect: number, seed = sce
   // v3.3: em interiores o plano aberto não deixa o personagem minúsculo (mínimo ~1/3 da altura do quadro)
   if (set.interior && focusMode === "actors") V = Math.min(V, cam.shot === "establishing" ? 5.5 : cam.shot === "wide" ? 3.6 : V);
   if (gap.zoom && focusMode === "actors" && cam.shot !== "establishing" && front.length <= 1) V *= gap.zoom; // v71z: bonecos 2D maiores na tela
+  else if (gap.zoom && focusMode === "actors" && cam.shot !== "establishing" && front.length === 2) V *= 0.8; // v74: dupla 2D também maior (a largura continua protegida)
   const subjectCenter = front.length || !rear.length ? A : add(A, mul(back, 2.8));
   // v73e: aba 2D com 1 personagem — close (cintura para cima), médio (corpo) e aberto (pequeno no lugar) BEM diferentes,
   // e o personagem muda de lado de uma tomada para a outra (antes todo plano mostrava o corpo inteiro no meio)
@@ -144,6 +145,7 @@ export function frameScene(scene: Scene, set: SetDef, aspect: number, seed = sce
   const Wreq = focusMode === "animals" ? L * (cam.shot === "close" ? 0.9 : 1.25) + 0.1 * hs
     : focusMode !== "actors" ? L * 1.3 + 0.4
     : cam.shot === "close" ? ((n - 1) * sp_ + (charScale > 1 ? 0.3 : 0.95)) * 1.04
+    : cam.shot === "medium" && gap.zoom && front.length === 2 && !rear.length ? L + 0.05 // v74: dupla 2D maior na tela
     : cam.shot === "medium" ? (gap.tight ? L * 1.12 + 0.35 : L * (tight ? 0.86 : 1.08) + 0.12) // dupla: bordas podem cortar um pouco; v72c: bonecos 2D nunca cortados na borda
     : L * 1.22 + 0.3;
   const widthFit = (v: number) => solo ? (soloW / 2) / Math.tan(hfOf(v) / 2) : (Wreq / 2) / (Math.tan(hfOf(v) / 2) * (1 - Math.abs(third)));
@@ -182,7 +184,7 @@ export function frameScene(scene: Scene, set: SetDef, aspect: number, seed = sce
     case "orbit_left": from = at(d, el0, az + 0.42 * sp); to = at(d, el0, az - 0.2 * sp); ease = "inout"; break;
     case "orbit_right": from = at(d, el0, az - 0.42 * sp); to = at(d, el0, az + 0.2 * sp); ease = "inout"; break;
     case "truck_left": case "truck_right": {
-      const o = d * (cam.shot === "close" ? 0.14 : 0.42) * sp * (move === "truck_left" ? 1 : -1); // v72f: no close o deslize lateral cortava o boneco na borda
+      const o = d * (cam.shot === "close" ? 0.14 : gap.zoom ? 0.18 /* v74: aba 2D não corta a cabeça na borda */ : 0.42) * sp * (move === "truck_left" ? 1 : -1); // v72f: no close o deslize lateral cortava o boneco na borda
       from = at(d, el0, az, o); to = at(d, el0, az, -o * 0.4);
       lookFrom = round(add(look0, mul(right, o * 0.6))); lookTo = round(add(look0, mul(right, -o * 0.25)));
       ease = "inout"; break;

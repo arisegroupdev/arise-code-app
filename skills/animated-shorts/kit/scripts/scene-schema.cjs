@@ -381,7 +381,8 @@ function validateScenes(value, { shotIds = null, shots = null, catalog = loadCat
       fx.forEach((effect, j) => {
         const fw = `${where}.fx[${j}]`
         if (!effect || typeof effect !== 'object' || Array.isArray(effect)) { err(fw, 'precisa ser um objeto.'); return }
-        onlyKeys(fw, effect, ['type', 'at', 'place', 'strength', ...(effect.type === 'adesivo' ? ['id'] : [])])
+        onlyKeys(fw, effect, ['type', 'at', 'place', 'strength', ...(effect.type === 'adesivo' ? ['id', 'move'] : [])])
+        if (effect.move !== undefined && !['cai', 'voa', 'pula', 'treme'].includes(effect.move)) err(`${fw}.move`, 'use "cai", "voa", "pula" ou "treme".')
         if (effect.type === 'adesivo' && !/^[a-z0-9_-]{1,40}$/.test(String(effect.id || ''))) err(`${fw}.id`, 'adesivo precisa de "id" (o nome devolvido por item_2d_create, ex.: "ralo").')
         oneOf(`${fw}.type`, effect.type, keysOf(catalog.fx), 'efeito')
         if (effect.at !== undefined && (typeof effect.at !== 'number' || effect.at < 0 || effect.at > 30)) err(`${fw}.at`, 'precisa ser segundos (0 a 30) contados do início da tomada.')

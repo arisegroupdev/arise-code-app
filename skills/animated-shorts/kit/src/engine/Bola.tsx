@@ -27,7 +27,8 @@ const COR_BICHO: Record<BolaBicho, [string, string]> = { gato: ["#f0a34a", "#c46
 export type BolaFace = "normal" | "deboche" | "raiva" | "susto" | "risada" | "triste";
 export type BolaArm = "down" | "point" | "up" | "hips" | "wave" | "shrug" | "think" | "head" | "facepalm" | "cross" | "clap" | "cheer";
 export type BolaPose = { face?: BolaFace; armL?: BolaArm; armR?: BolaArm; talk?: number; look?: number; sweat?: boolean; vein?: boolean; segura?: string; mao?: "esquerda" | "direita"; t: number;
-  antesL?: BolaArm; antesR?: BolaArm; troca?: number; beat?: number }; // v73f: pose anterior, avanço 0..1 da troca e marcação da voz
+  antesL?: BolaArm; antesR?: BolaArm; troca?: number; beat?: number; // v73f: pose anterior, avanço 0..1 da troca e marcação da voz
+  mudou?: number; reage?: number }; // v74: segundos desde a própria troca de cara/gesto e desde a troca de quem está ao lado
 // v72f: objetos que o boneco SEGURA, desenhados no mesmo traço dele (a história aparece: rega, colhe, fotografa...)
 export const ITENS_2D = ["regador", "regando", "cesta", "cesta_cheia", "camera", "celular", "pa", "muda", "alface", "cenoura", "flor", "livro", "xicara", "moeda", "carta", "guarda_chuva", "mangueira", "saco_dinheiro", "chave", "faca", "martelo", "placa", "lampada", "ventilador"] as const;
 const PENDURA = new Set(["regador", "regando", "cesta", "cesta_cheia", "saco_dinheiro", "mangueira", "martelo", "pa"]);
@@ -282,7 +283,7 @@ function braco(kind: BolaArm, s: -1 | 1, t: number, segura?: string): Braco {
   const w = Math.sin(t * 3.1 + s) * 14;
   switch (kind) {
     case "point": return { e: [s * 100, 26], h: [s * 206, -46 + w] };
-    case "up": return segura === "guarda_chuva" ? { e: [s * 68, -40], h: [s * 74, -204] } : { e: [s * 152, -34], h: [s * 224, -214 + w] }; // por FORA da cabeça
+    case "up": return segura === "guarda_chuva" ? { e: [s * 160, -40], h: [s * 205, -204] } /* v74: ao lado da cabeça, o chapéu não esconde */ : { e: [s * 152, -34], h: [s * 224, -214 + w] }; // por FORA da cabeça
     case "hips": return { e: [s * 108, 70], h: [s * 24, 134] };
     case "wave": return { e: [s * 154, -8], h: [s * 236 + Math.sin(t * 9) * 36, -128] };
     case "shrug": return { e: [s * 96, 64], h: [s * 156, -20 + w] };
@@ -431,9 +432,9 @@ export function drawBola(g: G, spec: BolaSpec, pose: BolaPose) {
   head(); line(g, 10);
   if (spec.hair && spec.hairStyle === "tuft") { brush(g, -30, -ry + 8, -16, -ry - 52, 8, -ry + 2, 12, INK); brush(g, 4, -ry + 4, 26, -ry - 44, 44, -ry + 10, 11, INK); }
 
-  const blink = face !== "risada" && ((t + 0.7) % 3.4) < 0.11;
+  const blink = face !== "risada" && (((t + 0.7) % 3.4) < 0.11 || (pose.mudou !== undefined && pose.mudou < 0.08));
   brows(g, face);
-  eye(g, -1, face, pose.look ?? 0, blink, !!spec.lashes); eye(g, 1, face, pose.look ?? 0, blink, !!spec.lashes);
+  eye(g, -1, face, pose.look ?? (Math.sin(t * 0.9) > 0.88 ? 0.8 : Math.sin(t * 0.9) < -0.88 ? -0.8 : 0), blink, !!spec.lashes); eye(g, 1, face, pose.look ?? (Math.sin(t * 0.9) > 0.88 ? 0.8 : Math.sin(t * 0.9) < -0.88 ? -0.8 : 0), blink, !!spec.lashes);
   if (spec.blush && face !== "risada") for (const sx of [-1, 1]) { oval(g, sx * 108, 34, 24, 12); g.fillStyle = "rgba(255,120,130,0.3)"; g.fill(); }
   if (spec.freckles) for (const sx of [-1, 1]) for (const [fx, fy] of [[96, 30], [116, 40], [104, 50], [124, 26]]) { oval(g, sx * fx, fy, 3.5, 3.5); g.fillStyle = "#c98a6a"; g.fill(); }
   const talk = Math.max(0, Math.min(1, pose.talk ?? 0));
@@ -453,9 +454,9 @@ export function drawBola(g: G, spec: BolaSpec, pose: BolaPose) {
 function rosto(g: G, spec: BolaSpec, pose: BolaPose, k: number, opt: { bico?: string; boca?: boolean } = {}) {
   const face = pose.face ?? "normal", t = pose.t;
   g.save(); g.scale(k, k);
-  const blink = face !== "risada" && ((t + 0.7) % 3.4) < 0.11;
+  const blink = face !== "risada" && (((t + 0.7) % 3.4) < 0.11 || (pose.mudou !== undefined && pose.mudou < 0.08));
   brows(g, face);
-  eye(g, -1, face, pose.look ?? 0, blink, !!spec.lashes); eye(g, 1, face, pose.look ?? 0, blink, !!spec.lashes);
+  eye(g, -1, face, pose.look ?? (Math.sin(t * 0.9) > 0.88 ? 0.8 : Math.sin(t * 0.9) < -0.88 ? -0.8 : 0), blink, !!spec.lashes); eye(g, 1, face, pose.look ?? (Math.sin(t * 0.9) > 0.88 ? 0.8 : Math.sin(t * 0.9) < -0.88 ? -0.8 : 0), blink, !!spec.lashes);
   if (face === "risada" || spec.blush) for (const sx of [-1, 1]) { oval(g, sx * 108, 30, 24, 13); g.fillStyle = "rgba(255,110,120,0.35)"; g.fill(); }
   const talk = Math.max(0, Math.min(1, pose.talk ?? 0));
   if (opt.bico) { // bico: fecha em triângulo, abre com a fala/susto/risada
@@ -641,9 +642,12 @@ export const Bola2D: React.FC<{ spec: BolaSpec; pose?: Omit<BolaPose, "t">; pos:
   const hh = h * bolaScale(spec), ww = hh * (W / H); // v73a: bicho e objeto menores que gente
   // v73e: o corpo vive: "pulo" elástico no começo da tomada e balanço com o pé parado no chão
   const pop = tt < 0.4 ? Math.sin((tt / 0.4) * Math.PI) : 0;
-  const lean = Math.sin(tt * 2.2 + seed) * 0.035, sy = 1 + pop * 0.08 + Math.sin(tt * 4.4 + seed) * 0.012, sx = 1 - pop * 0.05;
+  // v74: antecipação ao trocar de cara/gesto (encolhe e estica) e pulinho de quem reage ao vizinho
+  const enc = pose.mudou !== undefined && pose.mudou < 0.3 ? (pose.mudou < 0.1 ? -Math.sin((pose.mudou / 0.1) * Math.PI) : 0.7 * Math.sin(((pose.mudou - 0.1) / 0.2) * Math.PI)) : 0;
+  const eco = pose.reage !== undefined && pose.reage >= 0 && pose.reage < 0.42 ? Math.sin((pose.reage / 0.42) * Math.PI) : 0;
+  const lean = Math.sin(tt * 2.2 + seed) * 0.035 + eco * 0.07 * (pose.look && pose.look > 0 ? -1 : 1), sy = 1 + pop * 0.08 + Math.sin(tt * 4.4 + seed) * 0.012 + enc * 0.075 + eco * 0.04, sx = 1 - pop * 0.05 - enc * 0.045;
   return (
-    <group ref={grp} position={[pos[0], pos[1] - hh * 0.012, pos[2]]}>
+    <group ref={grp} position={[pos[0], pos[1] - hh * 0.012 + eco * hh * 0.055, pos[2]]}>
       <mesh position={[0, hh * 0.012 + 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}>
         <planeGeometry args={[ww * 0.95, ww * 0.7]} />
         <meshBasicMaterial map={sombraTex()} transparent opacity={1} depthWrite={false} toneMapped={false} />

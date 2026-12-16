@@ -144,7 +144,13 @@ export const Efeitos2D: React.FC<{ fx: SceneFx[] }> = ({ fx }) => {
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {adesivos.map((f, k) => {
         const w = W * 0.45 * (f.strength ?? 1), cx = W * (f.place === "left" ? 0.2 : f.place === "right" ? 0.8 : 0.5), dt = t - (f.at ?? 0), pop = Math.min(1, dt / 0.25);
-        return <Img key={"a" + k} src={staticFile(`adesivos/${f.id}.png`)} style={{ position: "absolute", width: w, left: cx - w / 2, bottom: H * 0.06, transform: `scale(${0.6 + 0.4 * pop})`, transformOrigin: "50% 100%" }} />;
+        // v74: o mundo reage — "move": cai (despenca e assenta), voa (atravessa girando), pula, treme
+        let dx = 0, dy = 0, gira = 0;
+        if (f.move === "cai") { const q = Math.min(1, dt / 0.4); dy = -(1 - q * q) * H * 0.75; gira = dt < 0.4 ? (1 - q) * -35 : Math.sin((dt - 0.4) * 26) * 7 * Math.max(0, 1 - (dt - 0.4) / 0.45); }
+        else if (f.move === "voa") { const q = dt / 1.3, lado = f.place === "left" ? -1 : 1 /* sai pelo lado em que está, sem cruzar o rosto */; dx = lado * q * q * W * 0.9; dy = -H * 0.68 * Math.sin(Math.min(1, q * 1.7) * Math.PI / 2); /* sobe primeiro, passa por cima da cabeça */ gira = lado * dt * 260; }
+        else if (f.move === "pula") { dy = -Math.abs(Math.sin(dt * 6)) * H * 0.07 * Math.max(0.25, 1 - dt / 3); gira = Math.sin(dt * 6) * 8; }
+        else if (f.move === "treme") { dx = Math.sin(dt * 55) * 14; gira = Math.sin(dt * 47) * 5; }
+        return <Img key={"a" + k} src={staticFile(`adesivos/${f.id}.png`)} style={{ position: "absolute", width: w, left: cx - w / 2, bottom: H * 0.14, transform: `translate(${dx}px, ${dy}px) rotate(${gira}deg) scale(${f.move ? 1 : 0.6 + 0.4 * pop})`, transformOrigin: "50% 100%" }} />;
       })}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
         {list.map((f, k) => {

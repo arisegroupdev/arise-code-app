@@ -37,7 +37,7 @@ export type AnimalAction = "idle" | "walk" | "run" | "jump" | "eat" | "fly" | "s
 export type AnimalPath = "in_place" | "across_right" | "across_left" | "toward" | "away";
 export type AnimalPlace = "with" | "front" | "left" | "right" | "center" | "behind" | "far" | "sky";
 export type SceneAnimal = { type: string; who?: string; action?: AnimalAction; path?: AnimalPath; place?: AnimalPlace; with?: string; count?: number; sound?: boolean | number | number[]; look?: string; scale?: number; color?: string };
-export type SceneFx = { type: FxId; at?: number; place?: Place; strength?: number; id?: string }; // v72h: id = adesivo (public/adesivos/<id>.png)
+export type SceneFx = { type: FxId; at?: number; place?: Place; strength?: number; id?: string; move?: "cai" | "voa" | "pula" | "treme" }; // v74: move = adesivo que se mexe // v72h: id = adesivo (public/adesivos/<id>.png)
 
 export type Scene = {
   shot: number; set: SetId | string; time?: TimeId; at?: string;
